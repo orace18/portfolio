@@ -1,6 +1,21 @@
 /* Styles globaux — charte graphique Orace EDJO */
 
 :root {
+  --ds-blue: #2c4e8f;
+  --ds-blue-dark: #203d74;
+  --ds-cyan: #2bb8d3;
+  --ds-yellow: #ffc914;
+  --ds-ink: #152440;
+  --ds-text: #455674;
+  --ds-muted: #77849b;
+  --ds-surface: #ffffff;
+  --ds-canvas: #f1f4f9;
+  --ds-border: #dce4f0;
+  --ds-font: 'Montserrat', 'Inter', sans-serif;
+  --ds-radius-sm: 14px;
+  --ds-radius-md: 24px;
+  --ds-radius-lg: 34px;
+  --ds-shadow: 0 18px 48px rgba(27, 53, 99, 0.09);
   --color-accent: #e07820;
   --color-accent-dark: #c2650f;
   --color-slate: #2d3a4a;
