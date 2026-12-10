@@ -1,7 +1,11 @@
 <div class="dashboard">
   <div class="dashboard__header">
-    <h1>Projets</h1>
-    <a routerLink="/admin/projects/new" class="btn btn-primary">+ Nouveau projet</a>
+    <div>
+      <span class="dashboard__eyebrow">GESTION DU CONTENU</span>
+      <h1>Projets</h1>
+      <p>Gérez les projets affichés dans votre portfolio.</p>
+    </div>
+    <a routerLink="/admin/projects/new" class="btn btn-primary"><span aria-hidden="true">＋</span> Nouveau projet <span aria-hidden="true">↗</span></a>
   </div>
 
   @if (message()) {

@@ -1,6 +1,9 @@
 <div class="project-form">
   <div class="project-form__header">
-    <h1>{{ isEditMode() ? 'Modifier le projet' : 'Nouveau projet' }}</h1>
+    <div>
+      <span class="project-form__eyebrow">GESTION DU CONTENU</span>
+      <h1>{{ isEditMode() ? 'Modifier le projet' : 'Nouveau projet' }}</h1>
+    </div>
     <a routerLink="/admin" class="btn btn-secondary btn-sm">Annuler</a>
   </div>
 
