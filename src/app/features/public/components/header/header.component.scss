@@ -13,7 +13,7 @@
 .header__logo { display: inline-flex; align-items: center; justify-content: center; width: 43px; height: 43px; flex: 0 0 43px; border-radius: var(--ds-radius-sm); background: var(--blue); color: var(--white); font-size: 1rem; font-weight: 800; letter-spacing: -.1em; }
 .header__logo span { color: var(--cyan); }
 .header__logo:hover { background: var(--navy); color: var(--white); }
-.header__nav { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 30px); }
+.header__nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 30px); }
 .header__nav a { color: var(--text); font-size: .68rem; font-weight: 700; white-space: nowrap; }
 .header__nav a:hover { color: var(--blue); }
 .header__contact { display: inline-flex; min-height: 42px; align-items: center; gap: var(--space-3); flex: 0 0 auto; padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--ds-radius-sm); background: var(--yellow); color: var(--navy); font-size: .62rem; font-weight: 800; text-transform: uppercase; }
@@ -34,10 +34,11 @@
   .header__toggle--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 @media (max-width: 520px) {
-  .header__topbar-inner { min-height: 32px; gap: var(--space-3); }
-  .header__quick-links { gap: var(--space-3); }
+  .header__topbar-inner { display: grid; grid-template-columns: 1fr auto; min-height: auto; gap: var(--space-2) var(--space-3); padding-top: var(--space-2); padding-bottom: var(--space-2); }
+  .header__quick-links { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--space-2) var(--space-3); }
   .header__quick-links a { font-size: .55rem; }
-  .header__quick-links a:first-child { display: none; }
+  .header__location { grid-column: 1; grid-row: 2; margin-left: 0; }
+  .header__languages { grid-column: 2; grid-row: 2; justify-self: end; }
   .header__location { font-size: .54rem; }
   .header__inner { gap: var(--space-2); }
   .header__contact { min-height: 38px; padding: var(--space-2) var(--space-3); font-size: .55rem; }
