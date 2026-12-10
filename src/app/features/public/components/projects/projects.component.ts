@@ -7,7 +7,6 @@ import { coverImageUrl } from '../../../../core/utils/cover-image-url';
 import { DsCardComponent, DsSectionTitleComponent } from '../../../../shared/design-system/ds-components';
 import { LanguageService } from '../../../../core/services/language.service';
 import { GsapRevealDirective } from '../../../../shared/directives/gsap-reveal.directive';
-import { LanyardComponent } from '../lanyard/lanyard.component';
 
 interface FeaturedProject {
   name: string;
@@ -21,7 +20,7 @@ interface FeaturedProject {
 
 @Component({
   selector: 'app-projects',
-  imports: [ProjectDetailComponent, DsCardComponent, DsSectionTitleComponent, GsapRevealDirective, LanyardComponent],
+  imports: [ProjectDetailComponent, DsCardComponent, DsSectionTitleComponent, GsapRevealDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
 })
