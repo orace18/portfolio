@@ -4,7 +4,7 @@ export const TIMELINE: TimelineItem[] = [
   {
     period: 'Depuis juin 2026', periodEn: 'Jun 2026 - present',
     title: 'Développeur Backend', titleEn: 'Backend Developer',
-    place: 'BeTogether (Africa Solidarity), à distance', placeEn: 'BeTogether (Africa Solidarity), remote',
+    place: 'BeTogether, sur site, Cocotomey, Abomey-Calavi', placeEn: 'BeTogether, on-site, Cocotomey, Abomey-Calavi, Benin',
     description: 'Développement backend d’une architecture microservices dédiée à la messagerie, au streaming en direct, aux appels et aux notifications.',
     descriptionEn: 'Backend development for a microservices architecture covering messaging, live streaming, calls and notifications.', type: 'experience',
   },
@@ -19,7 +19,7 @@ export const TIMELINE: TimelineItem[] = [
     period: 'Mai 2025 - mai 2026', periodEn: 'May 2025 - May 2026',
     title: 'Développeur Mobile', titleEn: 'Mobile Developer',
     place: 'AFT Groupe', placeEn: 'AFT Group',
-    description: 'Développement de l’interface mobile Flutter de l’application événementielle Espace Show+.',
+    description: 'Développement mobile Flutter de l’application Event+, en parallèle du poste chez HE System.',
     descriptionEn: 'Built the Flutter mobile frontend for the Event+ event application alongside the HE System role.', type: 'experience',
   },
   {
@@ -69,19 +69,6 @@ export const TIMELINE: TimelineItem[] = [
     place: 'VallisTech, Cotonou', placeEn: 'VallisTech, Cotonou, Benin',
     description: 'Applications Flutter Eranou Client et Marchand. Backend Django de Kereya et Spring Boot d’oTrip, système de réservation de trajets en bus. Intégrations Kkiapay et FedaPay.',
     descriptionEn: 'Built the Eranou Client and Merchant Flutter apps. Developed Kereya’s Django backend and oTrip’s Spring Boot bus-booking backend, with Kkiapay and FedaPay integrations.', type: 'experience',
-  },
-  {
-    period: 'Avr. - juil. 2023', periodEn: 'Apr - Jul 2023',
-    title: 'Développeur APIs', titleEn: 'API Developer',
-    place: 'H-Lab', placeEn: 'H-Lab',
-    description: 'Développement d’APIs REST en Node.js et Django REST Framework.',
-    descriptionEn: 'Built REST APIs with Node.js and Django REST Framework.', type: 'experience',
-  },
-  {
-    period: 'Août - sept. 2022', periodEn: 'Aug - Sept 2022',
-    title: 'Stage développeur', titleEn: 'Developer Intern',
-    place: 'Bosch Entreprise', placeEn: 'Bosch Entreprise',
-    description: 'Développement d’APIs REST en PHP.', descriptionEn: 'Built REST APIs in PHP.', type: 'experience',
   },
   {
     period: 'Juillet 2023', periodEn: 'Jul 2023',
