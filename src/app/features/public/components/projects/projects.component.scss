@@ -2,7 +2,7 @@
 .projects__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .project-card { position: relative; min-height: 258px; cursor: default; }
 .project-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.project-card__icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid var(--ds-border); border-radius: 14px; background: #f6f8fc; color: var(--ds-blue); font-size: .66rem; font-weight: 800; letter-spacing: -.04em; }
+.project-card__icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid var(--ds-border); border-radius: 14px; background: #f6f8fc; color: var(--ds-blue); }
 .project-card__category { color: var(--ds-muted); font-size: .54rem; font-weight: 800; letter-spacing: .09em; text-align: right; text-transform: uppercase; }
 .project-card h3 { margin: 22px 0 1px; color: var(--ds-ink); font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -.055em; }
 .project-card__company { margin: 0 0 10px; color: var(--ds-blue); font-size: .7rem; font-weight: 700; }

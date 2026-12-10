@@ -5,6 +5,7 @@
       eyebrow="{{ language.t('experience.eyebrow') }}"
       title="{{ language.t('experience.title') }}"
       description="{{ language.t('experience.description') }}"
+      icon="briefcase"
     />
 
     <ol class="timeline">
@@ -14,7 +15,7 @@
           [class.timeline__item--formation]="item.type === 'formation'"
           appGsapReveal
         >
-          <div class="timeline__marker" aria-hidden="true"></div>
+          <div class="timeline__marker" aria-hidden="true"><app-ui-icon [name]="item.type === 'formation' ? 'graduation-cap' : 'briefcase'" [size]="12" /></div>
           <div class="timeline__content">
             @if (item.type === 'formation') {
               <span class="timeline__badge">{{ language.t('experience.education') }}</span>

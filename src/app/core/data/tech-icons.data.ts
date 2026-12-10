@@ -30,5 +30,15 @@ export const TECH_ICONS: Record<string, string> = {
 };
 
 export function techIconFor(name: string): string | null {
-  return TECH_ICONS[name] ?? null;
+  const aliases: Record<string, string> = {
+    'Spring Security': 'Spring Boot',
+    'Firebase Auth': 'Firebase',
+    FCM: 'Firebase',
+    'Swagger/OpenAPI': 'Swagger',
+    'WebClient Reactor': 'Spring Boot',
+    'Docker Compose': 'Docker',
+    'Java Android': 'Java',
+  };
+  const normalized = name.replace(/\s+\d+(?:\/\d+)?$/, '');
+  return TECH_ICONS[name] ?? TECH_ICONS[aliases[name] ?? normalized] ?? null;
 }

@@ -3,8 +3,8 @@
 .timeline::before { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--ds-border); content: ''; transform: translateX(-50%); }
 .timeline__item { position: relative; min-width: 0; padding: 0 22px 0 0; }
 .timeline__item:nth-child(even) { padding: 0 0 0 22px; }
-.timeline__marker { position: absolute; top: 24px; right: -5px; z-index: 1; width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; background: var(--ds-yellow); box-shadow: 0 0 0 2px var(--ds-yellow); }
-.timeline__item:nth-child(even) .timeline__marker { right: auto; left: -6px; }
+.timeline__marker { position: absolute; top: 18px; right: -13px; z-index: 1; display: grid; width: 24px; height: 24px; place-items: center; border: 3px solid white; border-radius: 50%; background: var(--ds-yellow); color: var(--ds-ink); box-shadow: 0 0 0 1px var(--ds-yellow); }
+.timeline__item:nth-child(even) .timeline__marker { right: auto; left: -13px; }
 .timeline__content { position: relative; min-height: 180px; padding: 21px; border: 1px solid var(--ds-border); border-radius: 19px; background: #f8fafd; transition: transform .2s ease, box-shadow .2s ease; }
 .timeline__content:hover { transform: translateY(-3px); box-shadow: var(--ds-shadow); }
 .timeline__period { display: inline-flex; margin: 0 0 10px; padding: 6px 10px; border-radius: 999px; background: var(--ds-yellow); color: var(--ds-ink); font-size: .58rem; font-weight: 800; line-height: 1.3; }
@@ -20,6 +20,6 @@
 .timeline__item:first-child .timeline__place { color: var(--ds-cyan); }
 .timeline__item:first-child .timeline__description { max-width: 740px; color: rgba(255,255,255,.77); }
 .timeline__item--formation .timeline__content { background: #f5f7fb; }
-@media (max-width: 700px) { .timeline { grid-template-columns: 1fr; gap: 13px; padding-left: 21px; }.timeline::before { left: 5px; transform: none; }.timeline__item, .timeline__item:nth-child(even), .timeline__item:first-child { grid-column: auto; padding: 0 0 0 13px; }.timeline__marker, .timeline__item:nth-child(even) .timeline__marker, .timeline__item:first-child .timeline__marker { top: 23px; right: auto; left: -21px; transform: none; }.timeline__content { min-height: 0; padding: 20px; }.timeline__item:first-child .timeline__content { padding: 22px; } }
+@media (max-width: 700px) { .timeline { grid-template-columns: 1fr; gap: 13px; padding-left: 21px; }.timeline::before { left: 5px; transform: none; }.timeline__item, .timeline__item:nth-child(even), .timeline__item:first-child { grid-column: auto; padding: 0 0 0 13px; }.timeline__marker, .timeline__item:nth-child(even) .timeline__marker, .timeline__item:first-child .timeline__marker { top: 18px; right: auto; left: -28px; transform: none; }.timeline__content { min-height: 0; padding: 20px; }.timeline__item:first-child .timeline__content { padding: 22px; } }
 .timeline-section { min-width: 0; }
 :host { display: block; width: 100%; min-width: 0; }

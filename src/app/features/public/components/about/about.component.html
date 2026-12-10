@@ -5,12 +5,13 @@
       eyebrow="{{ language.t('specialties.eyebrow') }}"
       title="{{ language.t('specialties.title') }}"
       description="{{ language.t('specialties.description') }}"
+      icon="server"
     />
 
     <div class="specialties__grid">
       @for (item of specialties; track item.number) {
         <ds-card [variant]="item.featured ? 'blue' : 'default'" class="specialty-card" appGsapReveal>
-          <div class="specialty-card__top"><span>{{ item.number }} / {{ language.t(item.kicker) }}</span><span class="specialty-card__icon" aria-hidden="true">{{ item.icon }}</span></div>
+          <div class="specialty-card__top"><span>{{ item.number }} / {{ language.t(item.kicker) }}</span><span class="specialty-card__icon"><app-ui-icon [name]="item.icon" [size]="21" /></span></div>
           <h3>{{ language.t(item.title) }}</h3>
           <p>{{ language.t(item.body) }}</p>
           <span class="specialty-card__arrow" aria-hidden="true">↗</span>

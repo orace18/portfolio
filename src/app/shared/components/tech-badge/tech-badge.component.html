@@ -1,6 +1,8 @@
 <span class="tech-badge">
   @if (iconUrl) {
-    <img class="tech-badge__icon" [src]="iconUrl" [alt]="name" loading="lazy" width="16" height="16" />
+    <img class="tech-badge__icon" [src]="iconUrl" alt="" aria-hidden="true" loading="lazy" width="16" height="16" />
+  } @else {
+    <app-ui-icon class="tech-badge__icon tech-badge__icon--fallback" [name]="fallbackIcon" [size]="14" />
   }
   {{ name }}
 </span>

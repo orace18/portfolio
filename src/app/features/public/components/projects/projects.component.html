@@ -5,12 +5,13 @@
       eyebrow="{{ language.t('projects.eyebrow') }}"
       title="{{ language.t('projects.title') }}"
       description="{{ language.t('projects.description') }}"
+      icon="smartphone"
     />
 
     <div class="projects__grid">
       @for (project of featuredProjects; track project.name; let i = $index) {
         <ds-card class="project-card" appGsapReveal>
-          <div class="project-card__top"><span class="project-card__icon" aria-hidden="true">{{ project.icon }}</span><span class="project-card__category">{{ language.t(project.category) }}</span></div>
+          <div class="project-card__top"><span class="project-card__icon"><app-ui-icon [name]="project.icon" [size]="23" /></span><span class="project-card__category">{{ language.t(project.category) }}</span></div>
           <h3>{{ project.name }}</h3>
           <p class="project-card__company">{{ project.company }}</p>
           <p class="project-card__description">{{ language.t(project.description) }}</p>

@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { UiIconComponent } from '../components/ui-icon/ui-icon.component';
 
 @Component({
   selector: 'ds-button',
@@ -24,7 +25,8 @@ export class DsPillComponent {}
 @Component({
   selector: 'ds-section-title',
   standalone: true,
-  template: '<header class="ds-section-heading" [class.ds-section-heading--light]="variant === \'light\'"><span class="ds-section-heading__number">{{ number }}</span><div><span class="ds-eyebrow">{{ eyebrow }}</span><h2>{{ title }}</h2><p>{{ description }}</p></div></header>',
+  imports: [UiIconComponent],
+  template: '<header class="ds-section-heading" [class.ds-section-heading--light]="variant === \'light\'"><span class="ds-section-heading__number">{{ number }}</span><div><span class="ds-eyebrow">{{ eyebrow }}</span><h2>{{ title }}</h2><p>{{ description }}</p></div>@if (icon) { <span class="ds-section-heading__icon"><app-ui-icon [name]="icon" [size]="23" /></span> }</header>',
 })
 export class DsSectionTitleComponent {
   @Input() number = '';
@@ -32,6 +34,7 @@ export class DsSectionTitleComponent {
   @Input() title = '';
   @Input() description = '';
   @Input() variant: 'default' | 'light' = 'default';
+  @Input() icon = '';
 }
 
 @Component({

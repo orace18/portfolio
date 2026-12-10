@@ -1,8 +1,10 @@
 .skills { padding: 96px 0 104px; background: white; }
 .skills__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .skills__card { position: relative; min-height: 195px; }
-.skills__index { display: block; margin-bottom: 20px; color: var(--ds-cyan-strong); font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
-.skills__card h3 { margin: 0 0 15px; color: var(--ds-ink); font-size: 1rem; font-weight: 800; letter-spacing: -.03em; }
+.skills__heading { display: flex; align-items: center; gap: 13px; margin-bottom: 18px; }
+.skills__icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid var(--ds-border); border-radius: 13px; background: var(--white); color: var(--blue); }
+.skills__index { display: block; margin-bottom: 5px; color: var(--ds-cyan-strong); font-size: .6rem; font-weight: 800; letter-spacing: .12em; }
+.skills__card h3 { margin: 0; color: var(--ds-ink); font-size: .93rem; font-weight: 800; letter-spacing: -.03em; }
 .skills__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .skills__tags .tech-badge { padding: 5px 9px; background: #f6f8fc; color: var(--ds-text); font-size: .6rem; font-weight: 600; }
 .skills__tags .tech-badge__icon { width: 13px; height: 13px; }

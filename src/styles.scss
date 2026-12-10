@@ -188,7 +188,8 @@ ds-card > .ds-card { height: 100%; min-height: inherit; }
 .contact__card a { color: var(--white); }
 .ds-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.1); color: inherit; font-size: .68rem; font-weight: 700; line-height: 1.25; letter-spacing: .035em; }
 .ds-pill__dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--ds-yellow); box-shadow: 0 0 0 4px rgba(255,201,20,.16); }
-.ds-section-heading { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; margin: 0 0 32px; }
+.ds-section-heading { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: start; margin: 0 0 32px; }
+.ds-section-heading__icon { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--ds-border); border-radius: 14px; background: var(--card); color: var(--blue); }
 .ds-section-heading__number { padding-top: 5px; color: var(--ds-cyan-strong); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
 .ds-section-heading .ds-eyebrow { display: block; margin-bottom: 6px; color: var(--ds-blue); font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .ds-section-heading h2 { margin: 0; color: var(--ds-ink); font-size: clamp(2rem, 4.3vw, 3.25rem); font-weight: 800; line-height: 1.1; letter-spacing: -.065em; }
@@ -199,10 +200,12 @@ ds-card > .ds-card { height: 100%; min-height: inherit; }
 .ds-section-heading--light h2,
 .ds-section-heading--light p { color: var(--white); }
 .ds-section-heading--light p { opacity: .88; }
+.ds-section-heading--light .ds-section-heading__icon { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: var(--cyan); }
 @media (max-width: 650px) {
-  .contact__intro .ds-section-heading { grid-template-columns: 32px 1fr; gap: 9px; }
+  .contact__intro .ds-section-heading { grid-template-columns: 32px minmax(0, 1fr) 36px; gap: 9px; }
   .contact__intro .ds-section-heading h2 { max-width: 220px; font-size: 2rem; }
   .contact__intro .ds-section-heading p { font-size: .72rem; }
+  .ds-section-heading__icon { width: 36px; height: 36px; border-radius: 12px; }
 }
 
 .section {

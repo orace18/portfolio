@@ -5,12 +5,12 @@
       eyebrow="{{ language.t('skills.eyebrow') }}"
       title="{{ language.t('skills.title') }}"
       description="{{ language.t('skills.description') }}"
+      icon="code"
     />
     <div class="skills__grid">
       @for (group of skillGroups; track group.category; let i = $index) {
         <ds-card class="skills__card" appGsapReveal>
-          <span class="skills__index">0{{ i + 1 }}</span>
-          <h3>{{ language.t('skills.' + group.category) }}</h3>
+          <div class="skills__heading"><span class="skills__icon"><app-ui-icon [name]="group.icon" [size]="20" /></span><div><span class="skills__index">0{{ i + 1 }}</span><h3>{{ language.t('skills.' + group.category) }}</h3></div></div>
           <div class="skills__tags">
             @for (skill of group.skills; track skill) { <app-tech-badge [name]="skill" /> }
           </div>

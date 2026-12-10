@@ -8,6 +8,7 @@
           title="{{ language.t('contact.title') }}"
           description="{{ language.t('contact.description') }}"
           variant="light"
+          icon="mail"
         />
         <a class="ds-button ds-button--yellow contact__cv" href="CV_Orace_EDJO_EN.pdf" download="CV_Orace_EDJO_EN.pdf">{{ language.t('contact.download') }} <span aria-hidden="true">↗</span></a>
       </div>
@@ -15,15 +16,15 @@
       <div class="contact__grid">
         @for (link of links; track link.label; let i = $index) {
           <ds-card class="contact__card" appGsapReveal>
-            <span class="contact__label">0{{ i + 1 }} / {{ language.t(link.label) }}</span>
+            <span class="contact__label"><app-ui-icon [name]="link.icon" [size]="14" />0{{ i + 1 }} / {{ language.t(link.label) }}</span>
             @if (link.details; as details) {
               <div class="contact__numbers">
                 @for (detail of details; track detail.href) {
-                  <a [href]="detail.href" [attr.target]="detail.href.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(detail.label) + ': ' + detail.value"><span>{{ language.t(detail.label) }}</span> {{ detail.value }} <span aria-hidden="true">↗</span></a>
+                  <a [href]="detail.href" [attr.target]="detail.href.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(detail.label) + ': ' + detail.value"><app-ui-icon [name]="detail.icon" [size]="14" /><span>{{ language.t(detail.label) }}</span> {{ detail.value }} <span aria-hidden="true">↗</span></a>
                 }
               </div>
             } @else {
-              <a [href]="link.href" [attr.target]="link.href?.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(link.label) + ': ' + link.value">{{ link.value }} <span aria-hidden="true">↗</span></a>
+              <a [href]="link.href" [attr.target]="link.href?.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(link.label) + ': ' + link.value"><app-ui-icon [name]="link.icon" [size]="16" />{{ link.value }} <span aria-hidden="true">↗</span></a>
             }
           </ds-card>
         }

@@ -1,5 +1,6 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { LanguageService, PortfolioLanguage } from '../../../../core/services/language.service';
+import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
 
 interface NavLink {
   key: string;
@@ -8,7 +9,7 @@ interface NavLink {
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [UiIconComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
