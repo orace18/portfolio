@@ -1,62 +1,28 @@
-<section id="accueil" class="hero">
-  @if (!reduceMotion) {
-    <div class="hero__video" aria-hidden="true">
-      <video autoplay muted loop playsinline preload="metadata" poster="videos/hero-poster.jpg">
-        <source src="videos/hero.mp4" type="video/mp4" />
-      </video>
-    </div>
-  }
-
-  <div class="hero__shapes" aria-hidden="true">
-    <span class="hero__blob hero__blob--accent"></span>
-    <span class="hero__blob hero__blob--slate"></span>
-    <span class="hero__blob hero__blob--accent-2"></span>
-  </div>
-
-  <div class="container hero__inner" [class.hero__inner--with-photo]="photoLoaded()">
-    <div class="hero__content">
-      <p class="hero__eyebrow">Développeur Full Stack</p>
-      <h1 class="hero__title">Orace <span>EDJO</span></h1>
-
-      <!-- Texte tapé : une copie invisible réserve la hauteur finale pour éviter tout saut de mise en page. -->
-      <p class="hero__tagline" [attr.aria-label]="taglineText">
-        <span class="hero__tagline-sizer" aria-hidden="true">
-          @for (segment of tagline; track $index) {
-            <span [class.hero__hl]="segment.highlight">{{ segment.text }}</span>
-          }
-        </span>
-        <span class="hero__tagline-live" aria-hidden="true">
-          @for (segment of visibleSegments(); track $index) {
-            <span [class.hero__hl]="segment.highlight">{{ segment.text }}</span>
-          }<span class="hero__caret" [class.hero__caret--idle]="typingDone()"></span>
-        </span>
-      </p>
-
-      <div class="hero__cta">
-        <a [href]="whatsappLink" target="_blank" rel="noopener" class="btn btn-primary">
-          Me contacter sur WhatsApp
-        </a>
-        <a href="#projets" class="btn btn-secondary">Voir mes projets</a>
+<section id="accueil" class="hero" aria-labelledby="hero-title">
+  <div class="hero__card">
+    <div class="hero__copy">
+      <span class="hero__section-number">01</span>
+      <p class="hero__eyebrow">{{ language.t('hero.eyebrow') }}</p>
+      <h1 id="hero-title" class="hero__title">Orace <span>EDJO</span></h1>
+      <p class="hero__role">{{ language.t('hero.role') }}</p>
+      <p class="hero__intro">{{ language.t('hero.intro') }}</p>
+      <div class="hero__actions">
+        <a href="#contact" class="ds-button ds-button--yellow">{{ language.t('hero.contact') }} <span aria-hidden="true">↗</span></a>
+        <a href="#projets" class="ds-button ds-button--cyan">{{ language.t('hero.projects') }} <span aria-hidden="true">↗</span></a>
       </div>
+      <div class="hero__meta"><span>{{ language.t('hero.backend') }}</span><span>{{ language.t('hero.mobile') }}</span><span>{{ language.t('hero.fintech') }}</span></div>
     </div>
 
-    <figure class="hero__photo" [hidden]="!photoLoaded()">
-      <!-- Échos "spectre" : copies floues et teintées qui se dissipent autour du portrait. -->
-      <span class="hero__ghost hero__ghost--1" aria-hidden="true"><img src="photos/hero.jpg" alt="" /></span>
-      <span class="hero__ghost hero__ghost--2" aria-hidden="true"><img src="photos/hero.jpg" alt="" /></span>
-      <span class="hero__ghost hero__ghost--3" aria-hidden="true"><img src="photos/hero.jpg" alt="" /></span>
-
-      <span class="hero__photo-main">
-        <img
-          src="photos/hero.jpg"
-          alt="Portrait d'Orace EDJO, développeur Full Stack"
-          width="380"
-          height="380"
-          fetchpriority="high"
-          (load)="photoLoaded.set(true)"
-          (error)="photoLoaded.set(false)"
-        />
-      </span>
-    </figure>
+    <div class="hero__portrait">
+      <div class="hero__portrait-ring" aria-hidden="true"></div>
+      <picture>
+        <source type="image/webp" srcset="photos/hero-480.webp 480w, photos/hero-800.webp 800w" sizes="(max-width: 600px) 55vw, (max-width: 780px) 35vw, 40vw" />
+        <img src="photos/hero.jpg" alt="Portrait d’Orace EDJO, développeur Full Stack" width="800" height="800" fetchpriority="high" />
+      </picture>
+      <span class="hero__portrait-note"><b>OE</b><span>BUILDING<br>FOR AFRICA</span></span>
+      <span class="hero__portrait-index" aria-hidden="true">01 / 06</span>
+    </div>
+    <span class="hero__orb hero__orb--one" aria-hidden="true"></span>
+    <span class="hero__orb hero__orb--two" aria-hidden="true"></span>
   </div>
 </section>

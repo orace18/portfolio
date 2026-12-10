@@ -5,5 +5,9 @@ export interface TimelineItem {
   title: string;
   place: string;
   description: string;
+  periodEn?: string;
+  titleEn?: string;
+  placeEn?: string;
+  descriptionEn?: string;
   type: TimelineItemType;
 }

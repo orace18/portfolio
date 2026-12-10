@@ -3,10 +3,10 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'ds-button',
   standalone: true,
-  template: '<button class="ds-button" [class.ds-button--secondary]="variant === \'secondary\'" [class.ds-button--yellow]="variant === \'yellow\'"><ng-content /></button>',
+  template: '<button type="button" class="ds-button" [class.ds-button--secondary]="variant === \'secondary\'" [class.ds-button--yellow]="variant === \'yellow\'" [class.ds-button--cyan]="variant === \'cyan\'" [class.ds-button--light]="variant === \'light\'"><ng-content /></button>',
 })
 export class DsButtonComponent {
-  @Input() variant: 'primary' | 'secondary' | 'yellow' = 'primary';
+  @Input() variant: 'primary' | 'secondary' | 'yellow' | 'cyan' | 'light' = 'primary';
 }
 
 @Component({
@@ -24,13 +24,14 @@ export class DsPillComponent {}
 @Component({
   selector: 'ds-section-title',
   standalone: true,
-  template: '<header class="ds-section-heading"><span class="ds-section-heading__number">{{ number }}</span><div><span class="ds-eyebrow">{{ eyebrow }}</span><h2>{{ title }}</h2><p>{{ description }}</p></div></header>',
+  template: '<header class="ds-section-heading" [class.ds-section-heading--light]="variant === \'light\'"><span class="ds-section-heading__number">{{ number }}</span><div><span class="ds-eyebrow">{{ eyebrow }}</span><h2>{{ title }}</h2><p>{{ description }}</p></div></header>',
 })
 export class DsSectionTitleComponent {
   @Input() number = '';
   @Input() eyebrow = '';
   @Input() title = '';
   @Input() description = '';
+  @Input() variant: 'default' | 'light' = 'default';
 }
 
 @Component({

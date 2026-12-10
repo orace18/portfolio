@@ -1,39 +1,33 @@
-<section id="a-propos" class="about">
-  <!-- Fond : la mosaïque de photos, inclinée en 3D, qui se redresse au défilement. -->
-  <div class="about__bg" aria-hidden="true">
-    <div class="about__mosaic" [style.transform]="mosaicTransform">
-      @for (photo of photos; track photo.src) {
-        <figure class="about__tile about__tile--{{ photo.tile }}">
-          <img [src]="photo.src" alt="" loading="lazy" />
-        </figure>
+<section id="specialites" class="specialties section">
+  <div class="container">
+    <ds-section-title
+      number="02"
+      eyebrow="{{ language.t('specialties.eyebrow') }}"
+      title="{{ language.t('specialties.title') }}"
+      description="{{ language.t('specialties.description') }}"
+    />
+
+    <div class="specialties__grid">
+      @for (item of specialties; track item.number) {
+        <ds-card [variant]="item.featured ? 'blue' : 'default'" class="specialty-card" appGsapReveal>
+          <div class="specialty-card__top"><span>{{ item.number }} / {{ language.t(item.kicker) }}</span><span class="specialty-card__icon" aria-hidden="true">{{ item.icon }}</span></div>
+          <h3>{{ language.t(item.title) }}</h3>
+          <p>{{ language.t(item.body) }}</p>
+          <span class="specialty-card__arrow" aria-hidden="true">↗</span>
+        </ds-card>
       }
     </div>
-  </div>
-  <div class="about__veil" aria-hidden="true"></div>
 
-  <div class="container about__content">
-    <p class="about__eyebrow" appScrollReveal>Qui suis-je</p>
-    <h2 class="about__title" appScrollReveal>À <span>propos</span></h2>
-
-    <div class="about__panel" appScrollReveal>
-      <p class="about__lead">
-        Je suis <strong>Orace EDJO</strong>, développeur <strong>Full Stack</strong> basé au Bénin.
-        Depuis trois ans, je conçois des <strong>applications web et mobiles</strong> et les
-        <strong>APIs</strong> qui les font tourner, de l'idée jusqu'à la mise en production.
-      </p>
-      <p class="about__body">
-        J'ai une affection particulière pour les <strong>paiements mobiles</strong> (MTN MoMo, Moov
-        Money) et pour les produits qui répondent à de vrais besoins en Afrique de l'Ouest :
-        mobilité, commerce, événementiel, messagerie. Je travaille aussi bien sur le mobile avec
-        Flutter que sur le backend avec Spring Boot, NestJS ou FastAPI, et j'aime comprendre le
-        besoin avant d'écrire la première ligne de code.
-      </p>
-
-      <ul class="about__facts">
-        @for (fact of facts; track fact) {
-          <li>{{ fact }}</li>
-        }
-      </ul>
+    <div class="specialties__about">
+      <img src="photos/about-work-112.webp" srcset="photos/about-work-112.webp 112w, photos/about-work-224.webp 224w" sizes="(max-width: 480px) 72px, 88px" alt="Orace EDJO au travail" width="112" height="112" loading="lazy" />
+      <div>
+        <span class="specialties__eyebrow">{{ language.t('specialties.aboutLabel') }}</span>
+        <p>{{ language.t('specialties.about') }}</p>
+        <p class="specialties__detail">{{ language.t('specialties.aboutMore') }}</p>
+        <div class="specialties__facts">
+          @for (fact of facts; track fact) { <ds-pill>{{ language.t(fact) }}</ds-pill> }
+        </div>
+      </div>
     </div>
   </div>
 </section>

@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
+import { Component, inject } from '@angular/core';
+import { DsCardComponent, DsSectionTitleComponent } from '../../../../shared/design-system/ds-components';
+import { LanguageService } from '../../../../core/services/language.service';
+import { GsapRevealDirective } from '../../../../shared/directives/gsap-reveal.directive';
 
 interface ContactLink {
   label: string;
@@ -9,15 +11,17 @@ interface ContactLink {
 
 @Component({
   selector: 'app-contact',
-  imports: [ScrollRevealDirective],
+  imports: [GsapRevealDirective, DsCardComponent, DsSectionTitleComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss',
 })
 export class ContactComponent {
+  readonly language = inject(LanguageService);
   readonly links: ContactLink[] = [
-    { label: 'WhatsApp', value: '+229 01 68 89 49 47', href: 'https://wa.me/2290168894947' },
-    { label: 'Email', value: 'oracejuscard@gmail.com', href: 'mailto:oracejuscard@gmail.com' },
-    { label: 'GitHub', value: 'github.com/orace18', href: 'https://github.com/orace18' },
-    { label: 'LinkedIn', value: 'linkedin.com/in/oraceedjo', href: 'https://linkedin.com/in/oraceedjo' },
+    { label: 'contact.email', value: 'oracejuscard@gmail.com', href: 'mailto:oracejuscard@gmail.com' },
+    { label: 'contact.phone', value: '+229 01 56 32 48 68', href: 'tel:+2290156324868' },
+    { label: 'contact.whatsapp', value: '+229 01 68 89 49 47', href: 'https://wa.me/2290168894947' },
+    { label: 'contact.github', value: 'github.com/orace18', href: 'https://github.com/orace18' },
+    { label: 'contact.linkedin', value: 'linkedin.com/in/oraceedjo', href: 'https://www.linkedin.com/in/oraceedjo' },
   ];
 }

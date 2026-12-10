@@ -1,57 +1,45 @@
 <section id="projets" class="projects section">
   <div class="container">
-    <h2 class="section-title" appScrollReveal>Projets</h2>
-    <p class="section-subtitle" appScrollReveal>
-      Une sélection de projets personnels et professionnels, mobiles et backend.
-    </p>
+    <ds-section-title
+      number="04"
+      eyebrow="{{ language.t('projects.eyebrow') }}"
+      title="{{ language.t('projects.title') }}"
+      description="{{ language.t('projects.description') }}"
+    />
 
-    @if (projects() === null) {
-      <div class="projects__state">Chargement des projets…</div>
-    } @else if (projects()!.length === 0) {
-      <div class="projects__state">
-        De nouveaux projets arrivent bientôt. Revenez vite&nbsp;!
-      </div>
-    } @else {
-      <div class="projects__grid">
-        @for (project of projects(); track project.id; let i = $index) {
-          <article class="project-card" appScrollReveal [revealDelay]="i * 80" (click)="openProject(project)">
-            @if (project.coverImage) {
-              <img class="project-card__image" [src]="coverImageUrl(project.coverImage)" [alt]="project.title" loading="lazy" />
-            } @else {
-              <div class="project-card__placeholder">{{ project.title.slice(0, 2) }}</div>
-            }
+    <div class="projects__grid">
+      @for (project of featuredProjects; track project.name; let i = $index) {
+        <ds-card class="project-card" appGsapReveal>
+          @if (i === 0) { <app-lanyard class="project-card__lanyard" [title]="project.name" [subtitle]="project.company" /> }
+          <div class="project-card__top"><span class="project-card__icon" aria-hidden="true">{{ project.icon }}</span><span class="project-card__category">{{ language.t(project.category) }}</span></div>
+          <h3>{{ project.name }}</h3>
+          <p class="project-card__company">{{ project.company }}</p>
+          <p class="project-card__description">{{ language.t(project.description) }}</p>
+          <a class="project-card__link" [href]="project.href" target="_blank" rel="noopener noreferrer">{{ language.t(project.hrefLabel) }} <span aria-hidden="true">↗</span></a>
+        </ds-card>
+      }
+    </div>
 
-            <div class="project-card__body">
-              <h3 class="project-card__title">{{ project.title }}</h3>
-              <p class="project-card__description">{{ project.shortDescription }}</p>
-
-              <div class="project-card__tags">
-                @for (tech of project.stack; track tech) {
-                  <app-tech-badge [name]="tech" />
-                }
-              </div>
-
-              @if (project.links.playStore || project.links.github || project.links.live) {
-                <div class="project-card__links">
-                  @if (project.links.live) {
-                    <a [href]="project.links.live" target="_blank" rel="noopener" (click)="$event.stopPropagation()">Démo</a>
-                  }
-                  @if (project.links.playStore) {
-                    <a [href]="project.links.playStore" target="_blank" rel="noopener" (click)="$event.stopPropagation()">Play Store</a>
-                  }
-                  @if (project.links.github) {
-                    <a class="project-card__github" [href]="project.links.github" target="_blank" rel="noopener" (click)="$event.stopPropagation()">
-                      <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-                      {{ codeLinkLabel(project.links.github) }}
-                    </a>
-                  }
-                </div>
+      <details class="projects__more" (toggle)="onOtherProjectsToggle($event)">
+        <summary>{{ language.t('projects.more') }} <span aria-hidden="true">↗</span></summary>
+        @if (extraProjectsLoading()) { <p class="projects__state">{{ language.t('projects.loading') }}</p> }
+        @if (extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.failed') }}</p> }
+        @if (extraProjects() && otherProjects().length === 0 && !extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.empty') }}</p> }
+        <div class="projects__grid projects__grid--other">
+          @for (project of otherProjects(); track project.id; let i = $index) {
+            <ds-card class="project-card project-card--other" appGsapReveal>
+              @if (project.coverImage) {
+                <img class="project-card__image" [src]="coverImageUrl(project.coverImage)" [alt]="project.title" loading="lazy" />
+              } @else {
+                <div class="project-card__placeholder" aria-hidden="true">{{ project.title.slice(0, 2) }}</div>
               }
-            </div>
-          </article>
-        }
-      </div>
-    }
+              <h3>{{ project.title }}</h3>
+              <p class="project-card__description">{{ project.shortDescription }}</p>
+              <button class="project-card__details" type="button" (click)="openProject(project)">{{ language.t('projects.details') }} <span aria-hidden="true">↗</span></button>
+            </ds-card>
+          }
+        </div>
+      </details>
   </div>
 </section>
 

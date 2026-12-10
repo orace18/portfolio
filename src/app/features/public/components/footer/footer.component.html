@@ -1,5 +1,19 @@
 <footer class="footer">
-  <div class="container footer__inner">
-    <span>© {{ year }} Orace EDJO. Tous droits réservés.</span>
+  <div class="container footer__layout">
+    <div class="footer__identity">
+      <a class="footer__brand" href="#accueil" aria-label="OE, Orace EDJO, home"><span>OE</span> ORACE EDJO</a>
+      <p>{{ language.t('footer.note') }}</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer navigation">
+      <a href="#specialites">{{ language.t('nav.specialties') }}</a>
+      <a href="#competences">{{ language.t('nav.skills') }}</a>
+      <a href="#projets">{{ language.t('nav.projects') }}</a>
+      <a href="#parcours">{{ language.t('nav.experience') }}</a>
+    </nav>
+    <div class="footer__actions">
+      <a class="footer__contact" href="mailto:oracejuscard@gmail.com">{{ language.t('nav.contactMe') }} <span aria-hidden="true">↗</span></a>
+      <a class="footer__top" href="#accueil">{{ language.t('footer.top') }} <span aria-hidden="true">↑</span></a>
+    </div>
   </div>
+  <div class="container footer__bottom"><span>© {{ year }} Orace EDJO. {{ language.language() === 'en' ? 'All rights reserved.' : 'Tous droits réservés.' }}</span><span>{{ language.t('footer.location') }}</span></div>
 </footer>
