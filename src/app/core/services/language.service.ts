@@ -80,6 +80,7 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'contact.download': { en: 'Download English CV', fr: 'Télécharger le CV en anglais' },
   'contact.email': { en: 'Email', fr: 'Email' },
   'contact.phone': { en: 'Phone', fr: 'Téléphone' },
+  'contact.call': { en: 'Call', fr: 'Appel' },
   'contact.whatsapp': { en: 'WhatsApp', fr: 'WhatsApp' },
   'contact.github': { en: 'GitHub', fr: 'GitHub' },
   'contact.linkedin': { en: 'LinkedIn', fr: 'LinkedIn' },

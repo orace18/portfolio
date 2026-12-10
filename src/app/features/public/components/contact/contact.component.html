@@ -16,7 +16,15 @@
         @for (link of links; track link.label; let i = $index) {
           <ds-card class="contact__card" appGsapReveal>
             <span class="contact__label">0{{ i + 1 }} / {{ language.t(link.label) }}</span>
-            <a [href]="link.href" [attr.target]="link.href.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(link.label) + ': ' + link.value">{{ link.value }} <span aria-hidden="true">↗</span></a>
+            @if (link.details; as details) {
+              <div class="contact__numbers">
+                @for (detail of details; track detail.href) {
+                  <a [href]="detail.href" [attr.target]="detail.href.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(detail.label) + ': ' + detail.value"><span>{{ language.t(detail.label) }}</span> {{ detail.value }} <span aria-hidden="true">↗</span></a>
+                }
+              </div>
+            } @else {
+              <a [href]="link.href" [attr.target]="link.href?.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(link.label) + ': ' + link.value">{{ link.value }} <span aria-hidden="true">↗</span></a>
+            }
           </ds-card>
         }
       </div>

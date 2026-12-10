@@ -5,8 +5,9 @@ import { GsapRevealDirective } from '../../../../shared/directives/gsap-reveal.d
 
 interface ContactLink {
   label: string;
-  value: string;
-  href: string;
+  value?: string;
+  href?: string;
+  details?: { label: string; value: string; href: string }[];
 }
 
 @Component({
@@ -19,8 +20,13 @@ export class ContactComponent {
   readonly language = inject(LanguageService);
   readonly links: ContactLink[] = [
     { label: 'contact.email', value: 'oracejuscard@gmail.com', href: 'mailto:oracejuscard@gmail.com' },
-    { label: 'contact.phone', value: '+229 01 56 32 48 68', href: 'tel:+2290156324868' },
-    { label: 'contact.whatsapp', value: '+229 01 68 89 49 47', href: 'https://wa.me/2290168894947' },
+    {
+      label: 'contact.phone',
+      details: [
+        { label: 'contact.whatsapp', value: '+229 01 56 32 48 68', href: 'https://wa.me/2290156324868' },
+        { label: 'contact.call', value: '+44 7366 490814', href: 'tel:+447366490814' },
+      ],
+    },
     { label: 'contact.github', value: 'github.com/orace18', href: 'https://github.com/orace18' },
     { label: 'contact.linkedin', value: 'linkedin.com/in/oraceedjo', href: 'https://www.linkedin.com/in/oraceedjo' },
   ];
