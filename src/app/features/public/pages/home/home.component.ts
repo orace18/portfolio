@@ -7,7 +7,7 @@ import { SkillsComponent } from '../../components/skills/skills.component';
 import { TimelineComponent } from '../../components/timeline/timeline.component';
 import { ContactComponent } from '../../components/contact/contact.component';
 import { FooterComponent } from '../../components/footer/footer.component';
-import { DividerComponent } from '../../../../shared/components/divider/divider.component';
+import { CybersecurityComponent } from '../../components/cybersecurity/cybersecurity.component';
 
 @Component({
   selector: 'app-home',
@@ -19,8 +19,8 @@ import { DividerComponent } from '../../../../shared/components/divider/divider.
     SkillsComponent,
     TimelineComponent,
     ContactComponent,
+    CybersecurityComponent,
     FooterComponent,
-    DividerComponent,
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',

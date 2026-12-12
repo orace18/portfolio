@@ -1,24 +1,41 @@
 <header class="header" [class.header--solid]="scrolled() || menuOpen()">
+  <div class="header__topbar">
+    <div class="container header__topbar-inner">
+      <div class="header__quick-links">
+        <a href="mailto:oracejuscard@gmail.com"><app-ui-icon name="mail" [size]="14" />{{ language.t('nav.email') }}</a>
+        <a href="https://github.com/orace18" target="_blank" rel="noopener noreferrer"><app-ui-icon name="github" [size]="14" />GitHub</a>
+        <a href="https://www.linkedin.com/in/oraceedjo" target="_blank" rel="noopener noreferrer"><app-ui-icon name="linkedin" [size]="14" />LinkedIn</a>
+        <a href="https://wa.me/2290156324868" aria-label="WhatsApp: +229 01 56 32 48 68"><app-ui-icon name="whatsapp" [size]="14" />+229 01 56 32 48 68</a>
+        <a href="tel:+447366490814" aria-label="Call: +44 7366 490814"><app-ui-icon name="phone" [size]="14" />+44 7366 490814</a>
+      </div>
+      <a class="header__location" href="https://maps.google.com/?q=Pahou,Benin" target="_blank" rel="noopener noreferrer">{{ language.t('nav.location') }}</a>
+      <div class="header__languages" [attr.aria-label]="language.language() === 'en' ? 'Select language' : 'Choisir la langue'">
+        <button type="button" [class.header__language--active]="language.language() === 'en'" [attr.aria-pressed]="language.language() === 'en'" (click)="setLanguage('en')">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" [class.header__language--active]="language.language() === 'fr'" [attr.aria-pressed]="language.language() === 'fr'" (click)="setLanguage('fr')">FR</button>
+      </div>
+    </div>
+  </div>
   <div class="container header__inner">
-    <a href="#accueil" class="header__logo" (click)="closeMenu()">OE</a>
-
     <button
       type="button"
       class="header__toggle"
       [class.header__toggle--open]="menuOpen()"
       (click)="toggleMenu()"
       [attr.aria-expanded]="menuOpen()"
-      aria-label="Ouvrir le menu de navigation"
+      [attr.aria-label]="menuOpen() ? (language.language() === 'en' ? 'Close navigation menu' : 'Fermer le menu de navigation') : (language.language() === 'en' ? 'Open navigation menu' : 'Ouvrir le menu de navigation')"
+      aria-controls="primary-navigation"
     >
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <nav class="header__nav" [class.header__nav--open]="menuOpen()">
+    <nav id="primary-navigation" class="header__nav" aria-label="Navigation principale" [class.header__nav--open]="menuOpen()">
       @for (link of navLinks; track link.fragment) {
-        <a [href]="'#' + link.fragment" (click)="closeMenu()">{{ link.label }}</a>
+        <a [href]="'#' + link.fragment" (click)="closeMenu()">{{ language.t(link.key) }}</a>
       }
     </nav>
+    <a class="header__contact" href="#contact" (click)="closeMenu()">{{ language.t('nav.contactMe') }} <span aria-hidden="true">↗</span></a>
   </div>
 </header>

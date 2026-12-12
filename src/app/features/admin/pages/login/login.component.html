@@ -1,6 +1,7 @@
 <div class="login">
   <form class="login__card" [formGroup]="form" (ngSubmit)="onSubmit()">
     <div class="login__logo">OE</div>
+    <span class="login__eyebrow">ORACE EDJO · PORTFOLIO</span>
     <h1 class="login__title">Espace admin</h1>
     <p class="login__subtitle">Connectez-vous pour gérer les projets du portfolio.</p>
 
@@ -19,7 +20,8 @@
     }
 
     <button type="submit" class="btn btn-primary login__submit" [disabled]="submitting()">
-      {{ submitting() ? 'Connexion…' : 'Se connecter' }}
+      {{ submitting() ? 'Connexion…' : 'Se connecter' }} <span aria-hidden="true">↗</span>
     </button>
+    <a class="login__back" href="/">Retour au portfolio <span aria-hidden="true">↗</span></a>
   </form>
 </div>

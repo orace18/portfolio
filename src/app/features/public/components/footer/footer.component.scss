@@ -1,10 +1,15 @@
-.footer {
-  background: var(--color-slate);
-  color: rgba(255, 255, 255, 0.7);
-  padding: 28px 0;
-}
-
-.footer__inner {
-  text-align: center;
-  font-size: 0.85rem;
-}
+.footer { min-width: 0; display: block; padding: var(--space-7) 0 var(--space-4); background: var(--blue); color: rgba(255,255,255,.78); }
+.footer__layout { display: grid; grid-template-columns: minmax(220px, 1.3fr) 1fr auto; gap: var(--space-7); align-items: start; padding-bottom: var(--space-6); }
+.footer__brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--white); font-size: .75rem; font-weight: 800; letter-spacing: .06em; }
+.footer__brand span { display: grid; width: 38px; height: 38px; place-items: center; border-radius: var(--ds-radius-sm); background: var(--cyan); color: var(--navy); font-size: .68rem; letter-spacing: -.1em; }
+.footer__identity p { margin: var(--space-4) 0 0; color: rgba(255,255,255,.7); font-size: .72rem; line-height: 1.7; white-space: pre-line; }
+.footer__links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-5); }
+.footer__links a, .footer__top { color: rgba(255,255,255,.84); font-size: .66rem; font-weight: 600; }
+.footer__links a:hover, .footer__top:hover { color: var(--yellow); }
+.footer__actions { display: grid; justify-items: end; gap: var(--space-4); }
+.footer__contact { display: inline-flex; min-height: 42px; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-radius: var(--ds-radius-sm); background: var(--yellow); color: var(--navy); font-size: .61rem; font-weight: 800; text-transform: uppercase; }
+.footer__contact:hover { background: var(--blue-dark); color: var(--white); }
+.footer__bottom { display: flex; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.82); font-size: .56rem; }
+.footer :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 720px) { .footer__layout { grid-template-columns: 1fr 1fr; gap: var(--space-5); }.footer__identity { grid-column: 1 / -1; }.footer__actions { justify-items: start; } }
+@media (max-width: 480px) { .footer__layout { grid-template-columns: 1fr; }.footer__identity { grid-column: auto; }.footer__bottom { flex-direction: column; } }

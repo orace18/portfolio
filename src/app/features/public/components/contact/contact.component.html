@@ -1,28 +1,34 @@
 <section id="contact" class="contact section">
   <div class="container">
-    <h2 class="section-title" appScrollReveal>Contact</h2>
-    <p class="section-subtitle" appScrollReveal>
-      Une idée de projet, une opportunité ? Écrivez-moi directement, je réponds rapidement.
-    </p>
-
-    <figure class="contact__photo" appScrollReveal>
-      <img src="photos/contact.jpg" alt="Orace EDJO, disponible pour échanger" width="140" height="140" loading="lazy" />
-    </figure>
-
-    <div class="contact__grid">
-      @for (link of links; track link.label; let i = $index) {
-        <a
-          class="contact__card"
-          appScrollReveal
-          [revealDelay]="i * 80"
-          [href]="link.href"
-          target="_blank"
-          rel="noopener"
-        >
-          <span class="contact__label">{{ link.label }}</span>
-          <span class="contact__value">{{ link.value }}</span>
-        </a>
-      }
+    <div class="contact__panel">
+      <div class="contact__intro">
+        <ds-section-title
+          number="07"
+          eyebrow="{{ language.t('contact.eyebrow') }}"
+          title="{{ language.t('contact.title') }}"
+          description="{{ language.t('contact.description') }}"
+          variant="light"
+          icon="mail"
+        />
+        <a class="ds-button ds-button--yellow contact__cv" href="CV_Orace_EDJO_EN.pdf" download="CV_Orace_EDJO_EN.pdf">{{ language.t('contact.download') }} <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="contact__photo"><img src="photos/contact-128.webp" alt="Orace EDJO, disponible pour échanger" width="128" height="128" loading="lazy" /></figure>
+      <div class="contact__grid">
+        @for (link of links; track link.label; let i = $index) {
+          <ds-card class="contact__card" appGsapReveal>
+            <span class="contact__label"><app-ui-icon [name]="link.icon" [size]="14" />0{{ i + 1 }} / {{ language.t(link.label) }}</span>
+            @if (link.details; as details) {
+              <div class="contact__numbers">
+                @for (detail of details; track detail.href) {
+                  <a [href]="detail.href" [attr.target]="detail.href.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(detail.label) + ': ' + detail.value"><app-ui-icon [name]="detail.icon" [size]="14" /><span>{{ language.t(detail.label) }}</span> {{ detail.value }} <span aria-hidden="true">↗</span></a>
+                }
+              </div>
+            } @else {
+              <a [href]="link.href" [attr.target]="link.href?.startsWith('http') ? '_blank' : null" rel="noopener noreferrer" [attr.aria-label]="language.t(link.label) + ': ' + link.value"><app-ui-icon [name]="link.icon" [size]="16" />{{ link.value }} <span aria-hidden="true">↗</span></a>
+            }
+          </ds-card>
+        }
+      </div>
     </div>
   </div>
 </section>

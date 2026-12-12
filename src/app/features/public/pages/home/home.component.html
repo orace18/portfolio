@@ -1,19 +1,14 @@
-<app-header />
-<main>
-  <app-hero />
-  <app-about />
-  <app-divider fill="var(--color-bg-alt)" variant="angle" />
-
-  <app-projects />
-  <app-divider fill="var(--color-bg-tint-warm)" variant="angle" [flip]="true" />
-
-  <app-skills />
-  <app-divider fill="var(--color-bg-tint-cool)" variant="wave" />
-
-  <app-timeline />
-  <app-divider fill="var(--color-bg)" variant="angle" />
-
-  <app-contact />
-  <app-divider fill="var(--color-slate)" variant="wave" [flip]="true" />
-</main>
-<app-footer />
+<div class="portfolio">
+  <a class="portfolio__skip" href="#contenu">Passer au contenu</a>
+  <app-header />
+  <main id="contenu">
+    <app-hero />
+    <app-about />
+    <app-skills />
+    <app-projects />
+    <app-timeline />
+    <app-cybersecurity />
+    <app-contact />
+  </main>
+  <app-footer />
+</div>
