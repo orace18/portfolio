@@ -14,7 +14,7 @@ export class AboutComponent {
   readonly language = inject(LanguageService);
   readonly specialties = [
     { number: '01', kicker: 'specialties.backend.kicker', title: 'specialties.backend.title', body: 'specialties.backend.body', icon: 'server' },
-    { number: '02', kicker: 'specialties.payments.kicker', title: 'specialties.payments.title', body: 'specialties.payments.body', icon: 'wallet' },
+    { number: '02', kicker: 'specialties.payments.kicker', title: 'specialties.payments.title', body: 'specialties.payments.body', icon: 'wallet', featured: true },
     { number: '03', kicker: 'specialties.mobile.kicker', title: 'specialties.mobile.title', body: 'specialties.mobile.body', icon: 'smartphone' },
     { number: '04', kicker: 'specialties.electrical.kicker', title: 'specialties.electrical.title', body: 'specialties.electrical.body', icon: 'cpu', featured: true },
   ];
