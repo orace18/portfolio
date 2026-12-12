@@ -30,6 +30,7 @@ export class HeaderComponent {
     { key: 'nav.skills', fragment: 'competences' },
     { key: 'nav.projects', fragment: 'projets' },
     { key: 'nav.experience', fragment: 'parcours' },
+    { key: 'nav.cybersecurity', fragment: 'cybersecurite' },
     { key: 'nav.contact', fragment: 'contact' },
   ];
 

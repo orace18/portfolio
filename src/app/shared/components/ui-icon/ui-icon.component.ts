@@ -3,7 +3,7 @@ import { Component, Input } from '@angular/core';
 export type PortfolioIconName =
   | 'server' | 'wallet' | 'smartphone' | 'code' | 'plug' | 'database' | 'checklist' | 'bell'
   | 'motorcycle' | 'home' | 'users' | 'shopping-bag' | 'store' | 'bus'
-  | 'briefcase' | 'graduation-cap' | 'mail' | 'phone' | 'whatsapp' | 'github' | 'linkedin'
+  | 'briefcase' | 'graduation-cap' | 'mail' | 'phone' | 'whatsapp' | 'github' | 'linkedin' | 'cpu' | 'shield'
   | 'map-pin' | 'download' | 'arrow-up-right';
 
 const ICON_PATHS: Record<PortfolioIconName, string[]> = {
@@ -31,6 +31,8 @@ const ICON_PATHS: Record<PortfolioIconName, string[]> = {
   'map-pin': ['M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z', 'M12 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
   download: ['M12 3v12', 'm7 10 5 5 5-5', 'M5 17v4h14v-4'],
   'arrow-up-right': ['M7 17 17 7', 'M8 7h9v9'],
+  cpu: ['M9 9h6v6H9z', 'M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3', 'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'],
+  shield: ['M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z', 'm9 12 2 2 4-4'],
 };
 
 @Component({

@@ -8,13 +8,14 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'nav.skills': { en: 'Skills', fr: 'Compétences' },
   'nav.projects': { en: 'Projects', fr: 'Projets' },
   'nav.experience': { en: 'Experience', fr: 'Parcours' },
+  'nav.cybersecurity': { en: 'Cybersecurity', fr: 'Cybersécurité' },
   'nav.contact': { en: 'Contact', fr: 'Contact' },
   'nav.contactMe': { en: 'Get in touch', fr: 'Me contacter' },
   'nav.email': { en: 'Send me an email', fr: 'M’envoyer un email' },
   'nav.location': { en: 'Pahou, Benin', fr: 'Pahou, Bénin' },
   'hero.eyebrow': { en: 'FULL STACK DEVELOPER · BENIN · WEST AFRICA', fr: 'DÉVELOPPEUR FULL STACK · BÉNIN · AFRIQUE DE L’OUEST' },
-  'hero.role': { en: 'Full Stack Developer / Backend', fr: 'Développeur Full Stack / Backend' },
-  'hero.intro': { en: 'I build robust APIs and mobile applications, with a focus on mobile payments (MTN MoMo, Moov Money) for West Africa. From product idea to production.', fr: 'Je conçois des APIs robustes et des applications mobiles, avec une expertise du paiement mobile (MTN MoMo, Moov Money) pour l’Afrique de l’Ouest. De l’idée à la mise en production.' },
+  'hero.role': { en: 'Full Stack Developer / Backend · Electrical Technician', fr: 'Développeur Full Stack / Backend · Électrotechnicien' },
+  'hero.intro': { en: 'I build robust APIs and mobile apps for West Africa, and work on industrial electrical installations, embedded systems and IoT solutions.', fr: 'Je développe des APIs et applications mobiles pour l’Afrique de l’Ouest, et réalise des installations électriques industrielles ainsi que des systèmes embarqués et IoT.' },
   'hero.contact': { en: 'Get in touch', fr: 'Me contacter' },
   'hero.projects': { en: 'View my projects', fr: 'Voir mes projets' },
   'hero.backend': { en: 'API & Backend', fr: 'API & Backend' },
@@ -32,6 +33,9 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'specialties.mobile.kicker': { en: 'MOBILE PRODUCTS', fr: 'PRODUIT MOBILE' },
   'specialties.mobile.title': { en: 'Flutter applications', fr: 'Applications mobiles Flutter' },
   'specialties.mobile.body': { en: 'Fast, intuitive mobile apps, from the interface to production release.', fr: 'Des applications rapides et intuitives, de l’interface jusqu’à la mise en production.' },
+  'specialties.electrical.kicker': { en: 'ELECTRICAL & CONNECTED SYSTEMS', fr: 'ÉLECTROTECHNIQUE & SYSTÈMES CONNECTÉS' },
+  'specialties.electrical.title': { en: 'Industrial electrical, embedded systems and IoT', fr: 'Électrotechnique, systèmes embarqués et IoT' },
+  'specialties.electrical.body': { en: 'Industrial electrical installations, embedded system design and connected solutions for real-world needs.', fr: 'Installations électriques industrielles, conception de systèmes embarqués et solutions connectées adaptées aux besoins du terrain.' },
   'specialties.aboutLabel': { en: 'About me', fr: 'À propos' },
   'specialties.about': { en: 'Based in Benin, I design web and mobile applications and the APIs behind them, from the initial idea to production. I like to understand the problem before writing the first line of code.', fr: 'Basé au Bénin, je conçois des applications web et mobiles et les APIs qui les font tourner, de l’idée jusqu’à la mise en production. J’aime comprendre le besoin avant d’écrire la première ligne de code.' },
   'specialties.aboutMore': { en: 'I work on mobility, commerce, events and messaging products. Flutter on mobile, Spring Boot, NestJS or FastAPI on the backend.', fr: 'Je travaille sur des produits de mobilité, commerce, événementiel et messagerie. Côté mobile avec Flutter, côté backend avec Spring Boot, NestJS ou FastAPI.' },
@@ -74,6 +78,11 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'experience.title': { en: 'Experience', fr: 'Parcours' },
   'experience.description': { en: 'A steady progression across mobile development and backend engineering.', fr: 'Une progression continue entre développement mobile et backend.' },
   'experience.education': { en: 'Education', fr: 'Formation' },
+  'cybersecurity.eyebrow': { en: 'A field in progress', fr: 'Un domaine en construction' },
+  'cybersecurity.title': { en: 'Cybersecurity', fr: 'Cybersécurité' },
+  'cybersecurity.description': { en: 'A dedicated space for my cybersecurity learning, skills and projects.', fr: 'Un espace dédié à mon apprentissage, mes compétences et mes projets en cybersécurité.' },
+  'cybersecurity.status': { en: 'Section in preparation', fr: 'Section en préparation' },
+  'cybersecurity.note': { en: 'This section will be expanded as I develop and document work in this field.', fr: 'Cette rubrique sera complétée au fur et à mesure de mon apprentissage et de mes réalisations dans ce domaine.' },
   'contact.eyebrow': { en: 'Let’s talk', fr: 'On échange ?' },
   'contact.title': { en: 'Contact', fr: 'Contact' },
   'contact.description': { en: 'Have a project idea, an opportunity or a technical question? Send me a message and I’ll get back to you.', fr: 'Une idée de projet, une opportunité ou une question technique ? Écrivez-moi, je vous répondrai rapidement.' },
@@ -116,17 +125,17 @@ export class LanguageService {
       document.documentElement.lang = language;
       document.title = language === 'en' ? 'Orace EDJO | Full Stack & Backend Developer in Benin' : 'Orace EDJO — Développeur Full Stack | Bénin';
       document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'en'
-        ? 'Orace EDJO is a Full Stack and Backend Developer in Benin, specializing in mobile payments (MTN MoMo, Moov Money), Flutter apps and backend APIs for West Africa.'
-        : 'Orace EDJO, développeur Full Stack au Bénin, spécialiste du paiement mobile (MTN MoMo, Moov Money) et des applications mobiles et APIs pour l’Afrique de l’Ouest.');
+        ? 'Orace EDJO is a Full Stack Developer and Electrical Technician in Benin, working on APIs, mobile payments, industrial electrical installations, embedded systems and IoT.'
+        : 'Orace EDJO, développeur Full Stack et électrotechnicien au Bénin. APIs, paiements mobiles, installations industrielles, systèmes embarqués et IoT.');
       document.querySelector('meta[property="og:locale"]')?.setAttribute('content', language === 'en' ? 'en_US' : 'fr_FR');
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', language === 'en' ? 'Orace EDJO | Full Stack & Backend Developer' : 'Orace EDJO — Développeur Full Stack');
       document.querySelector('meta[property="og:description"]')?.setAttribute('content', language === 'en'
-        ? 'About 3 years building web and mobile products, backend APIs and mobile payment integrations for West Africa.'
-        : 'Environ 3 ans de développement web, mobile et backend, avec une spécialité en paiement mobile en Afrique de l’Ouest.');
+        ? 'Full Stack development, industrial electrical installations, embedded systems and IoT in Benin and West Africa.'
+        : 'Développement Full Stack, installations électriques industrielles, systèmes embarqués et IoT au Bénin et en Afrique de l’Ouest.');
       document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', language === 'en' ? 'Orace EDJO | Full Stack Developer' : 'Orace EDJO — Développeur Full Stack');
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', language === 'en'
-        ? 'Full Stack and Backend Developer in Benin, specializing in mobile payments, Flutter apps and APIs.'
-        : 'Développeur Full Stack au Bénin, spécialiste du paiement mobile, des applications Flutter et des APIs.');
+        ? 'Full Stack Developer and Electrical Technician in Benin, working across mobile payments, industrial installations, embedded systems and IoT.'
+        : 'Développeur Full Stack et électrotechnicien au Bénin, spécialisé en paiements mobiles, installations industrielles, systèmes embarqués et IoT.');
     }
   }
 

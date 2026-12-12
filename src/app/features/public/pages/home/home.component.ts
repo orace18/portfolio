@@ -7,6 +7,7 @@ import { SkillsComponent } from '../../components/skills/skills.component';
 import { TimelineComponent } from '../../components/timeline/timeline.component';
 import { ContactComponent } from '../../components/contact/contact.component';
 import { FooterComponent } from '../../components/footer/footer.component';
+import { CybersecurityComponent } from '../../components/cybersecurity/cybersecurity.component';
 
 @Component({
   selector: 'app-home',
@@ -18,6 +19,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
     SkillsComponent,
     TimelineComponent,
     ContactComponent,
+    CybersecurityComponent,
     FooterComponent,
   ],
   templateUrl: './home.component.html',
