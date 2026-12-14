@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export const MAX_COVER_IMAGE_BYTES = 2 * 1024 * 1024;
+export const MAX_COVER_IMAGE_BYTES = 10 * 1024 * 1024;
 export const ALLOWED_COVER_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 @Injectable({ providedIn: 'root' })
@@ -16,7 +16,7 @@ export class StorageService {
       throw new Error("Format d'image non supporté (JPEG, PNG ou WebP uniquement).");
     }
     if (file.size > MAX_COVER_IMAGE_BYTES) {
-      throw new Error("L'image dépasse la taille maximale autorisée (2 Mo).");
+      throw new Error("L'image dépasse la taille maximale autorisée (10 Mo).");
     }
 
     const formData = new FormData();
