@@ -34,7 +34,21 @@
                   <span class="project-lanyard__cord" aria-hidden="true"></span>
                   <span class="project-lanyard__clip" aria-hidden="true"></span>
                   <ds-card class="project-card project-card--other" appGsapReveal>
-                    <div class="project-card__badge-top"><span>{{ language.t('projects.projectBadge') }}</span><span>{{ i + 1 }}</span></div>
+                    <div class="project-card__badge-top">
+                      <span>{{ language.t('projects.projectBadge') }}</span>
+                      <button
+                        type="button"
+                        class="project-card__drag-handle"
+                        [attr.aria-label]="language.t('projects.badgeInteraction') + ': ' + project.title"
+                        (click)="swingBadge($event)"
+                        (pointerdown)="startBadgeDrag($event)"
+                        (pointermove)="moveBadgeDrag($event)"
+                        (pointerup)="releaseBadgeDrag($event)"
+                        (pointercancel)="releaseBadgeDrag($event)"
+                        (lostpointercapture)="releaseBadgeDrag($event)"
+                      ><span aria-hidden="true">⠿</span> {{ language.t('projects.badgeMove') }}</button>
+                      <span class="project-card__badge-index">{{ i + 1 }}</span>
+                    </div>
                     @if (project.coverImage) {
                       <img class="project-card__image" [src]="coverImageUrl(project.coverImage)" [alt]="project.title" loading="lazy" />
                     } @else {
