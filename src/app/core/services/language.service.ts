@@ -13,9 +13,9 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'nav.contactMe': { en: 'Get in touch', fr: 'Me contacter' },
   'nav.email': { en: 'Send me an email', fr: 'M’envoyer un email' },
   'nav.location': { en: 'Pahou, Benin', fr: 'Pahou, Bénin' },
-  'hero.eyebrow': { en: 'FULL STACK DEVELOPER · BENIN · WEST AFRICA', fr: 'DÉVELOPPEUR FULL STACK · BÉNIN · AFRIQUE DE L’OUEST' },
+  'hero.eyebrow': { en: 'FULL STACK DEVELOPER · BENIN', fr: 'DÉVELOPPEUR FULL STACK · BÉNIN' },
   'hero.role': { en: 'Full Stack Developer / Backend · Electrical Technician', fr: 'Développeur Full Stack / Backend · Électrotechnicien' },
-  'hero.intro': { en: 'I build robust APIs and mobile apps for West Africa, and work on industrial electrical installations, embedded systems and IoT solutions.', fr: 'Je développe des APIs et applications mobiles pour l’Afrique de l’Ouest, et réalise des installations électriques industrielles ainsi que des systèmes embarqués et IoT.' },
+  'hero.intro': { en: 'I build robust APIs and useful mobile apps, and work on industrial electrical installations, embedded systems and IoT solutions.', fr: 'Je développe des APIs robustes et des applications mobiles utiles, et réalise des installations électriques industrielles ainsi que des systèmes embarqués et IoT.' },
   'hero.contact': { en: 'Get in touch', fr: 'Me contacter' },
   'hero.projects': { en: 'View my projects', fr: 'Voir mes projets' },
   'hero.backend': { en: 'API & Backend', fr: 'API & Backend' },
@@ -45,7 +45,7 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'specialties.english': { en: 'English: technical documentation', fr: 'Anglais : documentation technique' },
   'skills.eyebrow': { en: 'My toolkit', fr: 'Mon environnement technique' },
   'skills.title': { en: 'Skills', fr: 'Compétences' },
-  'skills.description': { en: 'A broad toolkit, from mobile to backend, with a focus on payments and digital services in West Africa.', fr: 'Un socle complet, du mobile au backend, avec une expertise des paiements et services numériques locaux.' },
+  'skills.description': { en: 'A broad toolkit, from mobile to backend, with a focus on payments and digital services.', fr: 'Un socle complet, du mobile au backend, avec une expertise des paiements et services numériques.' },
   'skills.Backend': { en: 'Backend', fr: 'Backend' },
   'skills.Frontend et mobile': { en: 'Frontend and mobile', fr: 'Frontend et mobile' },
   'skills.API et intégration': { en: 'APIs and integrations', fr: 'API et intégration' },
@@ -54,7 +54,7 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'skills.Paiements et notifications': { en: 'Payments and notifications', fr: 'Paiements et notifications' },
   'projects.eyebrow': { en: 'Selected work', fr: 'Sélection de réalisations' },
   'projects.title': { en: 'Projects', fr: 'Projets' },
-  'projects.description': { en: 'Applications and platforms built with teams moving digital services forward across West Africa.', fr: 'Des applications et plateformes développées avec des équipes qui font avancer les usages numériques en Afrique de l’Ouest.' },
+  'projects.description': { en: 'Applications and platforms built with teams delivering useful digital services.', fr: 'Des applications et plateformes développées avec des équipes qui conçoivent des services numériques utiles.' },
   'projects.databaseList': { en: 'Projects loaded from the database', fr: 'Projets chargés depuis la base de données' },
   'projects.projectBadge': { en: 'PROJECT', fr: 'PROJET' },
   'projects.flipToBack': { en: 'Turn card over', fr: 'Retourner la carte' },
@@ -102,7 +102,7 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'contact.linkedin': { en: 'LinkedIn', fr: 'LinkedIn' },
   'footer.note': { en: 'Useful digital products,\nbuilt to last.', fr: 'Des produits numériques utiles,\nconstruits pour durer.' },
   'footer.top': { en: 'Back to top', fr: 'Retour en haut' },
-  'footer.location': { en: 'Benin · West Africa', fr: 'Bénin · Afrique de l’Ouest' },
+  'footer.location': { en: 'Benin', fr: 'Bénin' },
 };
 
 @Injectable({ providedIn: 'root' })
@@ -137,8 +137,8 @@ export class LanguageService {
       document.querySelector('meta[property="og:locale"]')?.setAttribute('content', language === 'en' ? 'en_US' : 'fr_FR');
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', language === 'en' ? 'Orace EDJO | Full Stack & Backend Developer' : 'Orace EDJO — Développeur Full Stack');
       document.querySelector('meta[property="og:description"]')?.setAttribute('content', language === 'en'
-        ? 'Full Stack development, industrial electrical installations, embedded systems and IoT in Benin and West Africa.'
-        : 'Développement Full Stack, installations électriques industrielles, systèmes embarqués et IoT au Bénin et en Afrique de l’Ouest.');
+        ? 'Full Stack development, industrial electrical installations, embedded systems and IoT in Benin.'
+        : 'Développement Full Stack, installations électriques industrielles, systèmes embarqués et IoT au Bénin.');
       document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', language === 'en' ? 'Orace EDJO | Full Stack Developer' : 'Orace EDJO — Développeur Full Stack');
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', language === 'en'
         ? 'Full Stack Developer and Electrical Technician in Benin, working across mobile payments, industrial installations, embedded systems and IoT.'
