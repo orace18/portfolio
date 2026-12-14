@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { catchError, of } from 'rxjs';
 import { ProjectService } from '../../../../core/services/project.service';
 import { Project } from '../../../../core/models/project.model';
@@ -34,7 +34,7 @@ interface BadgeMotion {
 
 interface BadgeDrag {
   wrapper: HTMLElement;
-  handle: HTMLButtonElement;
+  handle: HTMLElement;
   state: BadgeMotion;
   pointerId: number;
   startX: number;
@@ -49,7 +49,7 @@ interface BadgeDrag {
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
 })
-export class ProjectsComponent {
+export class ProjectsComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   readonly language = inject(LanguageService);
 
@@ -80,12 +80,18 @@ export class ProjectsComponent {
   private extraProjectsRequested = false;
   private readonly badgeMotions = new WeakMap<HTMLElement, BadgeMotion>();
   private readonly activeBadgeDrags = new Map<number, BadgeDrag>();
-  private readonly suppressBadgeClick = new WeakSet<HTMLButtonElement>();
+  private readonly suppressBadgeClick = new WeakSet<HTMLElement>();
+
+  ngOnInit(): void {
+    this.loadOtherProjects();
+  }
 
   startBadgeDrag(event: PointerEvent): void {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
 
-    const handle = event.currentTarget as HTMLButtonElement;
+    if ((event.target as HTMLElement).closest('button, a, input, textarea, select')) return;
+
+    const handle = event.currentTarget as HTMLElement;
     const wrapper = handle.closest('.project-lanyard') as HTMLElement | null;
     if (!wrapper) return;
 
@@ -93,6 +99,7 @@ export class ProjectsComponent {
     state.tween?.kill();
     state.tween = undefined;
     state.token++;
+    wrapper.classList.add('project-lanyard--moving');
     wrapper.querySelector('.project-card--other')?.classList.add('project-card--moving');
     this.activeBadgeDrags.set(event.pointerId, {
       wrapper,
@@ -119,15 +126,15 @@ export class ProjectsComponent {
     const now = performance.now();
     const elapsed = Math.max(1, now - drag.lastTime);
     const { state } = drag;
-    const x = this.clamp(event.clientX - drag.startX, -220, 220);
-    const y = this.clamp(event.clientY - drag.startY, -90, 190);
+    const x = this.clamp(event.clientX - drag.startX, -110, 110);
+    const y = this.clamp(event.clientY - drag.startY, -25, 110);
     state.velocityX = (x - state.x) / elapsed;
     state.velocityY = (y - state.y) / elapsed;
     state.x = x;
     state.y = y;
-    state.rotationX = this.clamp(-y * 0.09, -18, 18);
-    state.rotationY = this.clamp(x * 0.16, -32, 32);
-    state.rotationZ = this.clamp(x * 0.12 + state.velocityX * 4, -22, 22);
+    state.rotationX = this.clamp(-y * 0.035, -6, 6);
+    state.rotationY = this.clamp(x * 0.05, -10, 10);
+    state.rotationZ = this.clamp(x * 0.07 + state.velocityX * 2, -12, 12);
     drag.lastTime = now;
     drag.moved ||= Math.abs(x) + Math.abs(y) > 4;
     this.renderBadgePose(drag.wrapper, state);
@@ -146,6 +153,7 @@ export class ProjectsComponent {
     }
 
     if (!drag.moved) {
+      drag.wrapper.classList.remove('project-lanyard--moving');
       drag.wrapper.querySelector('.project-card--other')?.classList.remove('project-card--moving');
       return;
     }
@@ -153,8 +161,10 @@ export class ProjectsComponent {
     this.releaseBadge(drag.wrapper, drag.state);
   }
 
-  swingBadge(event: MouseEvent): void {
-    const handle = event.currentTarget as HTMLButtonElement;
+  swingBadge(event: MouseEvent | KeyboardEvent): void {
+    if ((event.target as HTMLElement).closest('button, a, input, textarea, select')) return;
+
+    const handle = event.currentTarget as HTMLElement;
     if (this.suppressBadgeClick.has(handle)) {
       this.suppressBadgeClick.delete(handle);
       event.preventDefault();
@@ -166,7 +176,39 @@ export class ProjectsComponent {
     state.tween?.kill();
     state.velocityX = 0.48;
     state.velocityY = 0.28;
+    wrapper.classList.add('project-lanyard--moving');
     wrapper.querySelector('.project-card--other')?.classList.add('project-card--moving');
+    this.releaseBadge(wrapper, state);
+  }
+
+  onBadgeKeydown(event: KeyboardEvent): void {
+    if ((event.target as HTMLElement).closest('button, a, input, textarea, select')) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.swingBadge(event);
+      return;
+    }
+    const movement: Record<string, [number, number]> = {
+      ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -12], ArrowDown: [0, 12],
+    };
+    const delta = movement[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    const card = event.currentTarget as HTMLElement;
+    const wrapper = card.closest('.project-lanyard') as HTMLElement | null;
+    if (!wrapper) return;
+    const state = this.badgeMotion(wrapper);
+    state.tween?.kill();
+    state.x = this.clamp(state.x + delta[0], -110, 110);
+    state.y = this.clamp(state.y + delta[1], -25, 110);
+    state.velocityX = delta[0] * 0.02;
+    state.velocityY = delta[1] * 0.02;
+    state.rotationX = this.clamp(-state.y * 0.035, -6, 6);
+    state.rotationY = this.clamp(state.x * 0.05, -10, 10);
+    state.rotationZ = this.clamp(state.x * 0.07, -12, 12);
+    wrapper.classList.add('project-lanyard--moving');
+    card.classList.add('project-card--moving');
+    this.renderBadgePose(wrapper, state);
     this.releaseBadge(wrapper, state);
   }
 
@@ -184,25 +226,29 @@ export class ProjectsComponent {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       state.x = state.y = state.rotationX = state.rotationY = state.rotationZ = 0;
       this.renderBadgePose(wrapper, state);
+      wrapper.classList.remove('project-lanyard--moving');
       wrapper.querySelector('.project-card--other')?.classList.remove('project-card--moving');
       return;
     }
-    const kickX = this.clamp(state.velocityX * 105, -145, 145);
-    const kickY = this.clamp(Math.abs(state.velocityY) * 70, 0, 65);
-    const kickRotation = this.clamp(state.rotationZ + state.velocityX * 32, -25, 25);
-    const kickTurn = this.clamp(state.rotationY + state.velocityX * 42, -36, 36);
+    wrapper.classList.add('project-lanyard--moving');
+    wrapper.querySelector('.project-card--other')?.classList.add('project-card--moving');
+    const kickX = this.clamp(state.velocityX * 42, -24, 24);
+    const kickY = this.clamp(Math.abs(state.velocityY) * 25, 0, 12);
+    const kickRotation = this.clamp(state.rotationZ + state.velocityX * 12, -14, 14);
+    const kickTurn = this.clamp(state.rotationY + state.velocityX * 16, -12, 12);
 
     void import('gsap').then(({ gsap }) => {
       if (token !== state.token) return;
       const timeline = gsap.timeline({ onComplete: () => {
         state.tween = undefined;
         this.renderBadgePose(wrapper, state);
+        wrapper.classList.remove('project-lanyard--moving');
         wrapper.querySelector('.project-card--other')?.classList.remove('project-card--moving');
       } });
       state.tween = timeline;
       timeline.to(state, {
-        x: this.clamp(state.x + kickX, -240, 240),
-        y: this.clamp(state.y + kickY, -90, 210),
+        x: this.clamp(state.x + kickX, -120, 120),
+        y: this.clamp(state.y + kickY, -25, 122),
         rotationZ: kickRotation,
         rotationY: kickTurn,
         duration: 0.2,
@@ -215,20 +261,21 @@ export class ProjectsComponent {
         rotationX: 0,
         rotationY: 0,
         rotationZ: 0,
-        duration: 1.45,
-        ease: 'elastic.out(1, 0.34)',
+        duration: 0.9,
+        ease: 'elastic.out(1, 0.48)',
         onUpdate: () => this.renderBadgePose(wrapper, state),
       });
     }).catch(() => {
       state.x = state.y = state.rotationX = state.rotationY = state.rotationZ = 0;
       this.renderBadgePose(wrapper, state);
+      wrapper.classList.remove('project-lanyard--moving');
       wrapper.querySelector('.project-card--other')?.classList.remove('project-card--moving');
     });
   }
 
   private renderBadgePose(wrapper: HTMLElement, state: BadgeMotion): void {
     const card = wrapper.querySelector('.project-card--other') as HTMLElement | null;
-    const cord = wrapper.querySelector('.project-lanyard__cord') as HTMLElement | null;
+    const cord = wrapper.querySelector('.project-lanyard__cord path') as SVGPathElement | null;
     const clip = wrapper.querySelector('.project-lanyard__clip') as HTMLElement | null;
     if (!card || !cord || !clip) return;
 
@@ -241,9 +288,14 @@ export class ProjectsComponent {
     clip.style.setProperty('--badge-y', `${state.y}px`);
     clip.style.setProperty('--badge-rotate-z', `${state.rotationZ}deg`);
 
-    const verticalReach = Math.max(22, 34 + state.y);
-    cord.style.height = `${Math.hypot(state.x, verticalReach)}px`;
-    cord.style.transform = `translateX(-50%) rotate(${Math.atan2(state.x, verticalReach) * (180 / Math.PI)}deg)`;
+    const startX = 50;
+    const startY = 7;
+    const endX = startX + (state.x / Math.max(1, wrapper.clientWidth)) * 100;
+    const endY = ((51 + state.y) / 260) * 100;
+    const deltaX = endX - startX;
+    const deltaY = endY - startY;
+    const sag = Math.min(1.8, Math.abs(deltaX) * 0.035);
+    cord.setAttribute('d', `M ${startX} ${startY} C ${startX + deltaX * 0.25} ${startY + deltaY * 0.3 + sag}, ${startX + deltaX * 0.72} ${startY + deltaY * 0.78 + sag}, ${endX} ${endY}`);
   }
 
   private clamp(value: number, min: number, max: number): number {
@@ -251,7 +303,12 @@ export class ProjectsComponent {
   }
 
   onOtherProjectsToggle(event: Event): void {
-    if (!(event.currentTarget as HTMLDetailsElement).open || this.extraProjectsRequested) return;
+    if (!(event.currentTarget as HTMLDetailsElement).open) return;
+    this.loadOtherProjects();
+  }
+
+  private loadOtherProjects(): void {
+    if (this.extraProjectsRequested) return;
     this.extraProjectsRequested = true;
     this.extraProjectsLoading.set(true);
     this.projectService.getVisibleProjects().pipe(catchError(() => {

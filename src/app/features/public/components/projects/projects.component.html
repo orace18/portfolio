@@ -20,7 +20,7 @@
       }
     </div>
 
-      <details class="projects__more" (toggle)="onOtherProjectsToggle($event)">
+      <details class="projects__more" open (toggle)="onOtherProjectsToggle($event)">
         <summary>{{ language.t('projects.more') }}</summary>
         @if (extraProjectsLoading()) { <p class="projects__state">{{ language.t('projects.loading') }}</p> }
         @if (extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.failed') }}</p> }
@@ -31,22 +31,24 @@
               <span class="projects__rope" aria-hidden="true"></span>
               @for (project of otherProjects(); track project.id; let i = $index) {
                 <div class="project-lanyard" role="listitem">
-                  <span class="project-lanyard__cord" aria-hidden="true"></span>
+                  <svg class="project-lanyard__cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 7 C50 11 50 16 50 20" /></svg>
                   <span class="project-lanyard__clip" aria-hidden="true"></span>
-                  <ds-card class="project-card project-card--other" appGsapReveal>
+                  <ds-card
+                    class="project-card project-card--other"
+                    role="group"
+                    tabindex="0"
+                    [attr.aria-label]="language.t('projects.badgeInteraction') + ': ' + project.title"
+                    (pointerdown)="startBadgeDrag($event)"
+                    (pointermove)="moveBadgeDrag($event)"
+                    (pointerup)="releaseBadgeDrag($event)"
+                    (pointercancel)="releaseBadgeDrag($event)"
+                    (lostpointercapture)="releaseBadgeDrag($event)"
+                    (click)="swingBadge($event)"
+                    (keydown)="onBadgeKeydown($event)"
+                    appGsapReveal
+                  >
                     <div class="project-card__badge-top">
                       <span>{{ language.t('projects.projectBadge') }}</span>
-                      <button
-                        type="button"
-                        class="project-card__drag-handle"
-                        [attr.aria-label]="language.t('projects.badgeInteraction') + ': ' + project.title"
-                        (click)="swingBadge($event)"
-                        (pointerdown)="startBadgeDrag($event)"
-                        (pointermove)="moveBadgeDrag($event)"
-                        (pointerup)="releaseBadgeDrag($event)"
-                        (pointercancel)="releaseBadgeDrag($event)"
-                        (lostpointercapture)="releaseBadgeDrag($event)"
-                      ><span aria-hidden="true">⠿</span> {{ language.t('projects.badgeMove') }}</button>
                       <span class="project-card__badge-index">{{ i + 1 }}</span>
                     </div>
                     @if (project.coverImage) {
