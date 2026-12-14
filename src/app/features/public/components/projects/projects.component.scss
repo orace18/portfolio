@@ -24,16 +24,16 @@
 .project-lanyard__cord { position: absolute; top: 0; left: 0; width: 100%; height: 260px; overflow: visible; pointer-events: none; }
 .project-lanyard__cord path { fill: none; stroke: var(--ds-blue); stroke-width: .65; stroke-linecap: round; filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--ds-blue) 24%, transparent)); }
 .project-lanyard__clip { position: absolute; z-index: 2; top: 46px; left: 50%; width: 20px; height: 11px; border: 2px solid var(--ds-blue); border-bottom: 0; border-radius: 7px 7px 0 0; transform: translate3d(calc(-50% + var(--badge-x, 0px)), var(--badge-y, 0px), 0) rotateZ(var(--badge-rotate-z, 0deg)); }
-.project-card--other { display: block; min-height: 338px; transform-origin: 50% 0; cursor: grab; touch-action: none; user-select: none; }
+.project-card--other { display: block; min-height: 378px; transform-origin: 50% 0; cursor: grab; touch-action: none; user-select: none; }
 .project-card--other:active { cursor: grabbing; }
 .project-card--other:focus-visible { outline: 3px solid var(--ds-cyan); outline-offset: 5px; }
 .project-card--other.project-card--moving { transform: translate3d(var(--badge-x, 0px), var(--badge-y, 0px), 0) rotateX(var(--badge-rotate-x, 0deg)) rotateY(var(--badge-rotate-y, 0deg)) rotateZ(var(--badge-rotate-z, 0deg)); will-change: transform; }
 .project-card__flip { position: absolute; inset: 0; perspective: 1000px; }
 .project-card__flip-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.72,.22,1); }
 .project-card__flip--turned .project-card__flip-inner { transform: rotateY(180deg); }
-.project-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 20px; border: 1px solid var(--ds-border); border-bottom: 3px solid var(--blue); border-radius: var(--ds-radius-md); background: var(--card); box-shadow: 0 8px 28px rgba(27,53,99,.035); backface-visibility: hidden; }
+.project-card__face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 18px; border: 1px solid var(--ds-border); border-bottom: 3px solid var(--blue); border-radius: var(--ds-radius-md); background: var(--card); box-shadow: 0 8px 28px rgba(27,53,99,.035); backface-visibility: hidden; }
 .project-card__face--back { transform: rotateY(180deg); }
-.project-card__back-description { display: -webkit-box; overflow: hidden; margin: 4px 0 14px; color: var(--ds-muted); font-size: .68rem; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.project-card__back-description { overflow-y: auto; margin: 4px 0 14px; color: var(--ds-muted); font-size: .68rem; line-height: 1.6; }
 .project-card__back-links { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 12px; }
 .project-card__back-links a { padding: 7px 10px; border-radius: 999px; background: var(--ds-blue); color: white; font-size: .62rem; font-weight: 700; text-decoration: none; }
 .project-card__back-links a:focus-visible, .project-card__details:focus-visible { outline: 3px solid var(--ds-cyan); outline-offset: 2px; }
@@ -46,7 +46,7 @@
 .project-card__badges .tech-badge { padding: 4px 8px; font-size: .56rem; }
 .project-card__badges .tech-badge__icon { width: 13px; height: 13px; }
 .project-card__badge-more { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid var(--ds-border); border-radius: 999px; color: var(--ds-muted); font-size: .56rem; font-weight: 700; }
-.project-card__image, .project-card__placeholder { width: 100%; height: 124px; margin: 0 0 13px; border-radius: var(--ds-radius-sm); object-fit: cover; }
+.project-card__image, .project-card__placeholder { width: 100%; height: 110px; flex: 0 0 110px; margin: 0 0 13px; border-radius: var(--ds-radius-sm); object-fit: cover; }
 .project-card__placeholder { display: grid; place-items: center; background: linear-gradient(135deg, var(--ds-blue), var(--ds-blue-dark)); color: white; font-size: 1.8rem; font-weight: 800; }
 
 @media (max-width: 850px) {
