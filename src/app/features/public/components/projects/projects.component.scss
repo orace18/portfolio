@@ -17,17 +17,20 @@
 
 /* Database projects hang from one continuous cord. The track scrolls on touch screens. */
 .projects__lanyard-viewport { overflow-x: auto; overscroll-behavior-inline: contain; padding: 2px 2px 24px; scrollbar-color: var(--ds-cyan) var(--ds-card); scrollbar-width: thin; }
-.projects__lanyard { position: relative; display: flex; width: max-content; min-width: 100%; align-items: flex-start; gap: 20px; padding: 0 12px 8px; }
+.projects__lanyard { position: relative; display: flex; width: max-content; min-width: 100%; align-items: flex-start; gap: 52px; padding: 0 12px 8px; }
 .projects__rope { position: absolute; z-index: 0; top: 15px; right: 0; left: 0; height: 4px; border: 1px solid color-mix(in srgb, var(--ds-blue) 74%, white); border-radius: 999px; background: linear-gradient(180deg, color-mix(in srgb, var(--ds-blue) 84%, white), var(--ds-blue)); box-shadow: 0 3px 7px color-mix(in srgb, var(--ds-blue) 15%, transparent); }
-.project-lanyard { position: relative; z-index: 1; flex: 0 0 clamp(248px, 27vw, 286px); padding-top: 51px; }
+.project-lanyard { position: relative; z-index: 1; flex: 0 0 clamp(248px, 27vw, 286px); padding-top: 51px; perspective: 900px; }
 .project-lanyard__cord { position: absolute; top: 17px; left: 50%; width: 2px; height: 37px; border-radius: 2px; background: linear-gradient(90deg, var(--ds-blue-dark), var(--ds-cyan), var(--ds-blue-dark)); transform: translateX(-50%); }
-.project-lanyard__clip { position: absolute; z-index: 2; top: 46px; left: 50%; width: 20px; height: 11px; border: 2px solid var(--ds-blue); border-bottom: 0; border-radius: 7px 7px 0 0; transform: translateX(-50%); }
+.project-lanyard__clip { position: absolute; z-index: 2; top: 46px; left: 50%; width: 20px; height: 11px; border: 2px solid var(--ds-blue); border-bottom: 0; border-radius: 7px 7px 0 0; transform: translate3d(calc(-50% + var(--badge-x, 0px)), var(--badge-y, 0px), 0) rotateZ(var(--badge-rotate-z, 0deg)); }
 .project-card--other { display: block; min-height: 338px; transform-origin: 50% 0; }
-.project-card--other { min-height: 338px; }
-.project-lanyard:hover .project-card--other,
-.project-lanyard:focus-within .project-card--other { animation: project-badge-sway 900ms ease-in-out; }
-.project-card__badge-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 13px; color: var(--ds-blue); font-size: .56rem; font-weight: 800; letter-spacing: .13em; }
-.project-card__badge-top span:last-child { display: grid; min-width: 25px; height: 25px; place-items: center; border-radius: 50%; background: var(--ds-yellow); color: var(--ds-ink); letter-spacing: 0; }
+.project-card--other.project-card--moving { transform: translate3d(var(--badge-x, 0px), var(--badge-y, 0px), 0) rotateX(var(--badge-rotate-x, 0deg)) rotateY(var(--badge-rotate-y, 0deg)) rotateZ(var(--badge-rotate-z, 0deg)); will-change: transform; }
+.project-card__badge-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 13px; color: var(--ds-blue); font-size: .56rem; font-weight: 800; letter-spacing: .13em; }
+.project-card__drag-handle { display: inline-flex; min-height: 32px; align-items: center; justify-content: center; gap: 5px; padding: 4px 8px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: var(--ds-surface); color: var(--ds-muted); font: 800 .52rem/1 var(--ds-font); letter-spacing: .06em; cursor: grab; touch-action: none; user-select: none; }
+.project-card__drag-handle:hover { border-color: var(--ds-cyan); color: var(--ds-blue); }
+.project-card__drag-handle:active { cursor: grabbing; }
+.project-card__drag-handle:focus-visible { outline: 3px solid var(--ds-cyan); outline-offset: 3px; }
+.project-card__drag-handle > span:first-child { font-size: .85rem; letter-spacing: 0; }
+.project-card__badge-index { display: grid; min-width: 25px; height: 25px; place-items: center; border-radius: 50%; background: var(--ds-yellow); color: var(--ds-ink); letter-spacing: 0; }
 .project-card--other h3 { margin: 2px 0 8px; font-size: 1rem; }
 .project-card--other .project-card__description { display: -webkit-box; overflow: hidden; margin-bottom: 14px; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .project-card__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 15px; }
@@ -38,13 +41,6 @@
 .project-card__placeholder { display: grid; place-items: center; background: linear-gradient(135deg, var(--ds-blue), var(--ds-blue-dark)); color: white; font-size: 1.8rem; font-weight: 800; }
 .project-card--other .project-card__details { padding-top: 11px; }
 
-@keyframes project-badge-sway {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(2.2deg); }
-  55% { transform: rotate(-1.5deg); }
-  78% { transform: rotate(.7deg); }
-}
-
 @media (max-width: 850px) {
   .projects { padding: 72px 0; }
   .projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -52,9 +48,9 @@
 @media (max-width: 560px) {
   .projects__grid { grid-template-columns: 1fr; }
   .project-card { min-height: 230px; }
+  .projects__lanyard { gap: 40px; }
   .project-lanyard { flex-basis: min(78vw, 286px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-lanyard:hover .project-card--other,
-  .project-lanyard:focus-within .project-card--other { animation: none; }
+  .project-card--other.project-card--moving { transition: transform 100ms linear; }
 }

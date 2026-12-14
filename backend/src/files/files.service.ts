@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ProjectImage } from '../database/entities/project-image.entity';
 
-export const MAX_COVER_IMAGE_BYTES = 2 * 1024 * 1024;
+export const MAX_COVER_IMAGE_BYTES = 10 * 1024 * 1024;
 export const ALLOWED_COVER_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 @Injectable()
