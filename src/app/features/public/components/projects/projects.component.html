@@ -35,6 +35,12 @@
               }
               <h3>{{ project.title }}</h3>
               <p class="project-card__description">{{ project.shortDescription }}</p>
+              @if (project.stack.length) {
+                <div class="project-card__badges" aria-label="Technologies du projet">
+                  @for (tech of project.stack.slice(0, 4); track tech) { <app-tech-badge [name]="tech" /> }
+                  @if (project.stack.length > 4) { <span class="project-card__badge-more">+{{ project.stack.length - 4 }}</span> }
+                </div>
+              }
               <button class="project-card__details" type="button" (click)="openProject(project)">{{ language.t('projects.details') }} <app-ui-icon name="arrow-up-right" [size]="15" /></button>
             </ds-card>
           }

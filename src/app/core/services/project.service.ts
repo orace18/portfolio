@@ -4,7 +4,7 @@ import { Observable, firstValueFrom, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Project, ProjectFormValue } from '../models/project.model';
 
-/** Mongo n'enregistre pas un objet vide : un projet sans lien arrive sans champ `links`. */
+/** Normalise les projets sans liens renseignés pour garder un modèle stable côté interface. */
 const withLinks = (project: Project): Project => ({ ...project, links: project.links ?? {} });
 
 @Injectable({ providedIn: 'root' })
@@ -47,7 +47,7 @@ export class ProjectService {
     await this.updateProject(id, { order });
   }
 
-  /** Insère les projets de démarrage si la collection est vide. */
+  /** Insère les projets de démarrage si la table est vide. */
   async seedIfEmpty(): Promise<number> {
     const result = await firstValueFrom(this.http.post<{ count: number }>(`${this.baseUrl}/seed`, {}));
     return result.count;

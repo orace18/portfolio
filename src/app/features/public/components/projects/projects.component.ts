@@ -8,6 +8,7 @@ import { DsCardComponent, DsSectionTitleComponent } from '../../../../shared/des
 import { LanguageService } from '../../../../core/services/language.service';
 import { GsapRevealDirective } from '../../../../shared/directives/gsap-reveal.directive';
 import { UiIconComponent } from '../../../../shared/components/ui-icon/ui-icon.component';
+import { TechBadgeComponent } from '../../../../shared/components/tech-badge/tech-badge.component';
 
 interface FeaturedProject {
   name: string;
@@ -21,7 +22,7 @@ interface FeaturedProject {
 
 @Component({
   selector: 'app-projects',
-  imports: [ProjectDetailComponent, DsCardComponent, DsSectionTitleComponent, GsapRevealDirective, UiIconComponent],
+  imports: [ProjectDetailComponent, DsCardComponent, DsSectionTitleComponent, GsapRevealDirective, UiIconComponent, TechBadgeComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
 })

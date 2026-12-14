@@ -10,7 +10,10 @@
           variant="light"
           icon="mail"
         />
-        <a class="ds-button ds-button--yellow contact__cv" href="CV_Orace_EDJO_EN.pdf" download="CV_Orace_EDJO_EN.pdf">{{ language.t('contact.download') }} <app-ui-icon name="arrow-up-right" [size]="16" /></a>
+        <div class="contact__cv-actions">
+          <a class="ds-button ds-button--yellow contact__cv" href="CV_Orace_EDJO_EN.pdf" download="CV_Orace_EDJO_EN.pdf">{{ language.t('contact.download') }} <app-ui-icon name="arrow-up-right" [size]="16" /></a>
+          <a class="ds-button ds-button--cyan contact__cv" href="CV_Orace_EDJO_FR.pdf" download="CV_Orace_EDJO_FR.pdf">{{ language.t('contact.downloadFr') }} <app-ui-icon name="arrow-up-right" [size]="16" /></a>
+        </div>
       </div>
       <figure class="contact__photo"><img src="photos/contact-128.webp" alt="Orace EDJO, disponible pour échanger" width="128" height="128" loading="lazy" /></figure>
       <div class="contact__grid">

@@ -87,6 +87,7 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'contact.title': { en: 'Contact', fr: 'Contact' },
   'contact.description': { en: 'Have a project idea, an opportunity or a technical question? Send me a message and I’ll get back to you.', fr: 'Une idée de projet, une opportunité ou une question technique ? Écrivez-moi, je vous répondrai rapidement.' },
   'contact.download': { en: 'Download English CV', fr: 'Télécharger le CV en anglais' },
+  'contact.downloadFr': { en: 'Download French CV', fr: 'Télécharger le CV en français' },
   'contact.email': { en: 'Email', fr: 'Email' },
   'contact.phone': { en: 'Phone', fr: 'Téléphone' },
   'contact.call': { en: 'Call', fr: 'Appel' },

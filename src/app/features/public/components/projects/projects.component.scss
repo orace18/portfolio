@@ -14,6 +14,10 @@
 .projects__more summary span { color: var(--ds-muted); font-size: .65rem; font-weight: 600; }
 .projects__grid--other { padding: 0 0 20px; }
 .project-card--other { min-height: 230px; }
+.project-card__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.project-card__badges .tech-badge { padding: 4px 8px; font-size: .56rem; }
+.project-card__badges .tech-badge__icon { width: 13px; height: 13px; }
+.project-card__badge-more { display: inline-flex; align-items: center; padding: 4px 8px; border: 1px solid var(--ds-border); border-radius: 999px; color: var(--ds-muted); font-size: .56rem; font-weight: 700; }
 .project-card__image, .project-card__placeholder { width: calc(100% + 50px); height: 128px; margin: -25px -25px 16px; object-fit: cover; }
 .project-card__placeholder { display: grid; place-items: center; background: linear-gradient(135deg, var(--ds-blue), var(--ds-blue-dark)); color: white; font-size: 1.8rem; font-weight: 800; }
 .project-card--other h3 { margin-top: 0; font-size: 1rem; }
