@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import * as dotenv from 'dotenv';
 import * as bcrypt from 'bcrypt';
 import { DataSource } from 'typeorm';
 import { AdminUser } from '../database/entities/admin-user.entity';
@@ -6,6 +6,7 @@ import { Project } from '../database/entities/project.entity';
 import { ProjectImage } from '../database/entities/project-image.entity';
 
 async function run(): Promise<void> {
+  dotenv.config({ path: ['../.env.local', '.env'] });
   const uri = process.env.DATABASE_URL;
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
@@ -20,7 +21,10 @@ async function run(): Promise<void> {
     url: uri,
     entities: [AdminUser, Project, ProjectImage],
     synchronize: process.env.TYPEORM_SYNCHRONIZE !== 'false',
-    ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    ssl:
+      new URL(uri).hostname.endsWith('.neon.tech') || process.env.DATABASE_SSL === 'true'
+        ? { rejectUnauthorized: false }
+        : false,
   });
   await database.initialize();
 

@@ -44,3 +44,5 @@ Thumbs.db
 # Suivi de session (non versionné, propre à l'environnement de travail local)
 /TASK_STATUS.md
 /PROJECT_STATUS.md
+.neon
+.env.local

@@ -11,10 +11,19 @@ toucher au code.
 - **Backend** (`/backend`) : NestJS + PostgreSQL, auth JWT, projets et fichiers image stockés
   dans la base (`bytea` pour les images).
 
-## 1. Base PostgreSQL
+## 1. Base PostgreSQL avec Neon
 
-Vous avez besoin d'une base PostgreSQL locale ou hébergée. Récupérez son URL de connexion
-(`postgresql://...`). Au démarrage, TypeORM crée les tables nécessaires.
+Le dépôt est lié au projet Neon `polished-resonance-54028396`. La CLI Neon garde ses
+identifiants locaux dans `.env.local` à la racine, fichier ignoré par Git. Le backend
+charge cette URL en priorité, puis les autres paramètres depuis `backend/.env`.
+Depuis la racine du dépôt, connectez la CLI et actualisez les variables locales ainsi :
+
+```bash
+npm exec --yes --package=neon@latest -- neon login
+npm exec --yes --package=neon@latest -- neon env pull
+```
+
+Au démarrage, TypeORM crée les tables nécessaires.
 
 ## 2. Configurer et lancer le backend
 
@@ -25,7 +34,7 @@ cp .env.example .env
 
 Renseignez dans `.env` :
 
-- `DATABASE_URL` — l'URL PostgreSQL.
+- `DATABASE_URL` — l'URL PostgreSQL. Neon la fournit dans `.env.local`.
 - `DATABASE_SSL` — `true` si votre hébergeur exige TLS, sinon `false` en local.
 - `TYPEORM_SYNCHRONIZE` — `true` pour créer/mettre à jour automatiquement les tables.
 - `JWT_SECRET` — une longue chaîne aléatoire (sert à signer les sessions admin).

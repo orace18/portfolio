@@ -55,6 +55,8 @@ const COPY: Record<string, Record<PortfolioLanguage, string>> = {
   'projects.eyebrow': { en: 'Selected work', fr: 'Sélection de réalisations' },
   'projects.title': { en: 'Projects', fr: 'Projets' },
   'projects.description': { en: 'Applications and platforms built with teams moving digital services forward across West Africa.', fr: 'Des applications et plateformes développées avec des équipes qui font avancer les usages numériques en Afrique de l’Ouest.' },
+  'projects.databaseList': { en: 'Projects loaded from the database', fr: 'Projets chargés depuis la base de données' },
+  'projects.projectBadge': { en: 'PROJECT', fr: 'PROJET' },
   'projects.googlePlay': { en: 'View on Google Play', fr: 'Voir sur Google Play' },
   'projects.product': { en: 'View product', fr: 'Découvrir le produit' },
   'projects.kalltake.category': { en: 'Mobility · Payments', fr: 'Mobilité · Paiements' },

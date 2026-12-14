@@ -5,7 +5,6 @@
 .specialty-card__icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border: 1px solid var(--ds-border); border-radius: 50%; color: var(--ds-blue); font-size: 1.1rem; }
 .specialty-card h3 { max-width: 260px; margin: 27px 0 11px; color: var(--ds-ink); font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.055em; }
 .specialty-card p { max-width: 290px; margin: 0; color: var(--ds-muted); font-size: .78rem; line-height: 1.8; }
-.specialty-card__arrow { position: absolute; right: 24px; bottom: 20px; color: var(--ds-cyan); font-size: 1.2rem; }
 .specialties__about { display: grid; grid-template-columns: 88px 1fr; gap: 23px; align-items: start; max-width: 900px; margin: 64px auto 0; padding: 28px; border-radius: 20px; background: var(--mint); }
 .specialties__about > img { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; object-position: center 20%; }
 .specialties__eyebrow { color: var(--ds-blue); font-size: .62rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
