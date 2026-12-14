@@ -16,7 +16,13 @@ toucher au code.
 Le dépôt est lié au projet Neon `polished-resonance-54028396`. La CLI Neon garde ses
 identifiants locaux dans `.env.local` à la racine, fichier ignoré par Git. Le backend
 charge cette URL en priorité, puis les autres paramètres depuis `backend/.env`.
-Pour actualiser les variables locales, exécutez `neon env pull` après `neon login`.
+Depuis la racine du dépôt, connectez la CLI et actualisez les variables locales ainsi :
+
+```bash
+npm exec --yes --package=neon@latest -- neon login
+npm exec --yes --package=neon@latest -- neon env pull
+```
+
 Au démarrage, TypeORM crée les tables nécessaires.
 
 ## 2. Configurer et lancer le backend
