@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import * as dotenv from 'dotenv';
 import { Binary, MongoClient, ObjectId } from 'mongodb';
 import { DataSource } from 'typeorm';
 import { AdminUser } from '../database/entities/admin-user.entity';
@@ -47,6 +47,7 @@ function chunkBuffer(value: Buffer | Binary): Buffer {
 }
 
 async function run(): Promise<void> {
+  dotenv.config({ path: ['../.env.local', '.env'] });
   const mongoUri = process.env.MONGODB_MIGRATION_URI;
   const postgresUrl = process.env.DATABASE_URL;
   if (!mongoUri || !postgresUrl) {
@@ -58,7 +59,10 @@ async function run(): Promise<void> {
     url: postgresUrl,
     entities: [AdminUser, Project, ProjectImage],
     synchronize: process.env.TYPEORM_SYNCHRONIZE !== 'false',
-    ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    ssl:
+      new URL(postgresUrl).hostname.endsWith('.neon.tech') || process.env.DATABASE_SSL === 'true'
+        ? { rejectUnauthorized: false }
+        : false,
   });
   const mongo = new MongoClient(mongoUri);
 
