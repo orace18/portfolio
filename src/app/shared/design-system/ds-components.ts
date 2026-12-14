@@ -47,6 +47,6 @@ export class DsHeaderComponent {}
 @Component({
   selector: 'ds-footer',
   standalone: true,
-  template: `<footer class="ds-footer"><div class="ds-footer__top"><a class="ds-brand ds-brand--footer" href="#top"><span class="ds-brand__mark">OE</span><span class="ds-brand__name">ORACE <b>EDJO</b><small>FULL STACK DEVELOPER</small></span></a><p>Des produits numériques utiles,<br>construits pour durer.</p><a class="ds-footer__back" href="#top">Retour en haut</a></div><div class="ds-footer__bottom"><span>© 2026 Orace EDJO. Tous droits réservés.</span><span>Bénin · Afrique de l’Ouest</span></div></footer>`,
+  template: `<footer class="ds-footer"><div class="ds-footer__top"><a class="ds-brand ds-brand--footer" href="#top"><span class="ds-brand__mark">OE</span><span class="ds-brand__name">ORACE <b>EDJO</b><small>FULL STACK DEVELOPER</small></span></a><p>Des produits numériques utiles,<br>construits pour durer.</p><a class="ds-footer__back" href="#top">Retour en haut</a></div><div class="ds-footer__bottom"><span>© 2026 Orace EDJO. Tous droits réservés.</span><span>Bénin</span></div></footer>`,
 })
 export class DsFooterComponent {}
