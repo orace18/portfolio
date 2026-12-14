@@ -15,13 +15,13 @@
           <h3>{{ project.name }}</h3>
           <p class="project-card__company">{{ project.company }}</p>
           <p class="project-card__description">{{ language.t(project.description) }}</p>
-          <a class="project-card__link" [href]="project.href" target="_blank" rel="noopener noreferrer">{{ language.t(project.hrefLabel) }} <span aria-hidden="true">↗</span></a>
+          <a class="project-card__link" [href]="project.href" target="_blank" rel="noopener noreferrer">{{ language.t(project.hrefLabel) }} <app-ui-icon name="arrow-up-right" [size]="15" /></a>
         </ds-card>
       }
     </div>
 
       <details class="projects__more" (toggle)="onOtherProjectsToggle($event)">
-        <summary>{{ language.t('projects.more') }} <span aria-hidden="true">↗</span></summary>
+        <summary>{{ language.t('projects.more') }} <app-ui-icon name="arrow-up-right" [size]="15" /></summary>
         @if (extraProjectsLoading()) { <p class="projects__state">{{ language.t('projects.loading') }}</p> }
         @if (extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.failed') }}</p> }
         @if (extraProjects() && otherProjects().length === 0 && !extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.empty') }}</p> }
@@ -35,7 +35,7 @@
               }
               <h3>{{ project.title }}</h3>
               <p class="project-card__description">{{ project.shortDescription }}</p>
-              <button class="project-card__details" type="button" (click)="openProject(project)">{{ language.t('projects.details') }} <span aria-hidden="true">↗</span></button>
+              <button class="project-card__details" type="button" (click)="openProject(project)">{{ language.t('projects.details') }} <app-ui-icon name="arrow-up-right" [size]="15" /></button>
             </ds-card>
           }
         </div>

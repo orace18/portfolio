@@ -40,13 +40,15 @@ export class DsSectionTitleComponent {
 @Component({
   selector: 'ds-header',
   standalone: true,
-  template: `<header class="ds-header"><a class="ds-brand" href="#top" aria-label="Orace EDJO, accueil"><span class="ds-brand__mark">OE</span><span class="ds-brand__name">ORACE <b>EDJO</b><small>FULL STACK DEVELOPER</small></span></a><nav aria-label="Navigation principale"><a href="#specialites">Expertise</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav><a class="ds-header__cta" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a></header>`,
+  imports: [UiIconComponent],
+  template: `<header class="ds-header"><a class="ds-brand" href="#top" aria-label="Orace EDJO, accueil"><span class="ds-brand__mark">OE</span><span class="ds-brand__name">ORACE <b>EDJO</b><small>FULL STACK DEVELOPER</small></span></a><nav aria-label="Navigation principale"><a href="#specialites">Expertise</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a></nav><a class="ds-header__cta" href="#contact">Parlons de votre projet <app-ui-icon name="arrow-up-right" [size]="16" /></a></header>`,
 })
 export class DsHeaderComponent {}
 
 @Component({
   selector: 'ds-footer',
   standalone: true,
-  template: `<footer class="ds-footer"><div class="ds-footer__top"><a class="ds-brand ds-brand--footer" href="#top"><span class="ds-brand__mark">OE</span><span class="ds-brand__name">ORACE <b>EDJO</b><small>FULL STACK DEVELOPER</small></span></a><p>Des produits numériques utiles,<br>construits pour durer.</p><a class="ds-footer__back" href="#top">Retour en haut ↑</a></div><div class="ds-footer__bottom"><span>© 2026 Orace EDJO. Tous droits réservés.</span><span>Bénin · Afrique de l’Ouest</span></div></footer>`,
+  imports: [UiIconComponent],
+  template: `<footer class="ds-footer"><div class="ds-footer__top"><a class="ds-brand ds-brand--footer" href="#top"><span class="ds-brand__mark">OE</span><span class="ds-brand__name">ORACE <b>EDJO</b><small>FULL STACK DEVELOPER</small></span></a><p>Des produits numériques utiles,<br>construits pour durer.</p><a class="ds-footer__back" href="#top">Retour en haut <app-ui-icon name="arrow-up" [size]="15" /></a></div><div class="ds-footer__bottom"><span>© 2026 Orace EDJO. Tous droits réservés.</span><span>Bénin · Afrique de l’Ouest</span></div></footer>`,
 })
 export class DsFooterComponent {}

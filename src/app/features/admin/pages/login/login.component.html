@@ -20,8 +20,8 @@
     }
 
     <button type="submit" class="btn btn-primary login__submit" [disabled]="submitting()">
-      {{ submitting() ? 'Connexion…' : 'Se connecter' }} <span aria-hidden="true">↗</span>
+      {{ submitting() ? 'Connexion…' : 'Se connecter' }} <app-ui-icon name="arrow-up-right" [size]="15" />
     </button>
-    <a class="login__back" href="/">Retour au portfolio <span aria-hidden="true">↗</span></a>
+    <a class="login__back" href="/">Retour au portfolio <app-ui-icon name="arrow-up-right" [size]="14" /></a>
   </form>
 </div>

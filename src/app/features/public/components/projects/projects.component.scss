@@ -8,7 +8,7 @@
 .project-card__company { margin: 0 0 10px; color: var(--ds-blue); font-size: .7rem; font-weight: 700; }
 .project-card__description { margin: 0 0 22px; color: var(--ds-muted); font-size: .7rem; line-height: 1.75; }
 .project-card__link, .project-card__details { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: auto; padding-top: 13px; border: 0; border-top: 1px solid var(--ds-border); background: transparent; color: var(--ds-blue); font: 800 .64rem/1.4 var(--ds-font); text-align: left; text-decoration: none; cursor: pointer; }
-.project-card__link span, .project-card__details span { color: var(--ds-cyan); font-size: .95rem; }
+.project-card__link app-ui-icon, .project-card__details app-ui-icon { color: var(--ds-cyan); }
 .projects__more { margin-top: 27px; border-top: 1px solid var(--ds-border); border-bottom: 1px solid var(--ds-border); }
 .projects__more summary { display: flex; align-items: center; gap: 8px; padding: 18px 3px; color: var(--ds-ink); font-size: .75rem; font-weight: 800; cursor: pointer; }
 .projects__more summary span { color: var(--ds-muted); font-size: .65rem; font-weight: 600; }

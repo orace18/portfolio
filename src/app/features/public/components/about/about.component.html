@@ -14,7 +14,7 @@
           <div class="specialty-card__top"><span>{{ item.number }} / {{ language.t(item.kicker) }}</span><span class="specialty-card__icon"><app-ui-icon [name]="item.icon" [size]="21" /></span></div>
           <h3>{{ language.t(item.title) }}</h3>
           <p>{{ language.t(item.body) }}</p>
-          <span class="specialty-card__arrow" aria-hidden="true">↗</span>
+          <span class="specialty-card__arrow"><app-ui-icon name="arrow-up-right" [size]="18" /></span>
         </ds-card>
       }
     </div>
