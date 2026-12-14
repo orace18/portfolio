@@ -12,7 +12,13 @@
 .login .field { display: block; margin-bottom: 18px; text-align: left; }
 .login .field__label { display: block; margin-bottom: 7px; color: var(--navy); font-size: .72rem; font-weight: 800; }
 .login .field input[type='email'],
-.login .field input[type='password'] { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--ds-border); border-radius: 10px; background: #fbfcfe; color: var(--navy); font: 500 .78rem/1.4 var(--ds-font); transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast); }
+.login .field input[type='password'],
+.login .field input[type='text'] { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--ds-border); border-radius: 10px; background: #fbfcfe; color: var(--navy); font: 500 .78rem/1.4 var(--ds-font); transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast); }
+.login .field__password-control { position: relative; }
+.login .field__password-control input { padding-right: 50px; }
+.login__password-toggle { position: absolute; top: 50%; right: 8px; display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--ds-muted); cursor: pointer; transform: translateY(-50%); }
+.login__password-toggle:hover { background: var(--card); color: var(--blue); }
+.login__password-toggle:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 .login .field input:focus { outline: 0; border-color: var(--blue); background: var(--white); box-shadow: 0 0 0 3px rgba(91,180,214,.22); }
 .login__error { margin: 0 0 16px; padding: 11px 13px; border: 1px solid rgba(164,58,58,.2); border-radius: 10px; background: #fbefef; color: var(--admin-danger); font-size: .73rem; text-align: left; }
 .login__submit { display: flex; width: 100%; min-height: 49px; align-items: center; justify-content: center; gap: 10px; margin-top: 5px; padding: 12px 18px; border: 0; border-radius: var(--ds-radius-sm); background: var(--yellow); color: var(--navy); font: 800 .78rem/1.2 var(--ds-font); cursor: pointer; transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast); }

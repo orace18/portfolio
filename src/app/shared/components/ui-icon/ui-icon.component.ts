@@ -4,7 +4,7 @@ export type PortfolioIconName =
   | 'server' | 'wallet' | 'smartphone' | 'code' | 'plug' | 'database' | 'checklist' | 'bell'
   | 'motorcycle' | 'home' | 'users' | 'shopping-bag' | 'store' | 'bus'
   | 'briefcase' | 'graduation-cap' | 'mail' | 'phone' | 'whatsapp' | 'github' | 'linkedin' | 'cpu' | 'shield'
-  | 'map-pin' | 'download' | 'arrow-up-right' | 'arrow-up';
+  | 'map-pin' | 'download' | 'eye' | 'eye-off' | 'arrow-up-right' | 'arrow-up';
 
 const ICON_PATHS: Record<PortfolioIconName, string[]> = {
   server: ['M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v4a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 9.5z', 'M4 14.5A1.5 1.5 0 0 1 5.5 13h13a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z', 'M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4'],
@@ -30,6 +30,8 @@ const ICON_PATHS: Record<PortfolioIconName, string[]> = {
   linkedin: ['M4 4h.01M3 8h2v13H3zM9 8h2v2c.6-1.3 1.7-2 3.2-2C18 8 19 10.5 19 14v7h-2v-6.5c0-2.5-.5-4.5-2.7-4.5s-3.3 1.7-3.3 4.3V21H9z'],
   'map-pin': ['M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z', 'M12 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
   download: ['M12 3v12', 'm7 10 5 5 5-5', 'M5 17v4h14v-4'],
+  eye: ['M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+  'eye-off': ['m3 3 18 18', 'M10.6 10.6a2 2 0 0 0 2.8 2.8', 'M9.9 5.2A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a16.7 16.7 0 0 1-3.1 3.9', 'M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8'],
   'arrow-up-right': ['M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6H6z'],
   'arrow-up': ['M12 4 4 12l1.41 1.41L11 7.83V20h2V7.83l5.59 5.58L20 12z'],
   cpu: ['M9 9h6v6H9z', 'M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3', 'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'],
