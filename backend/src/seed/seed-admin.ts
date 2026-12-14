@@ -1,30 +1,37 @@
 import 'dotenv/config';
-import mongoose from 'mongoose';
 import * as bcrypt from 'bcrypt';
-import { User, UserSchema } from '../auth/schemas/user.schema';
+import { DataSource } from 'typeorm';
+import { AdminUser } from '../database/entities/admin-user.entity';
+import { Project } from '../database/entities/project.entity';
+import { ProjectImage } from '../database/entities/project-image.entity';
 
 async function run(): Promise<void> {
-  const uri = process.env.MONGODB_URI;
+  const uri = process.env.DATABASE_URL;
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
 
   if (!uri || !email || !password) {
-    console.error('MONGODB_URI, ADMIN_EMAIL et ADMIN_PASSWORD doivent être définis dans backend/.env');
+    console.error('DATABASE_URL, ADMIN_EMAIL et ADMIN_PASSWORD doivent être définis dans backend/.env');
     process.exit(1);
   }
 
-  await mongoose.connect(uri);
-  const UserModel = mongoose.model(User.name, UserSchema);
+  const database = new DataSource({
+    type: 'postgres',
+    url: uri,
+    entities: [AdminUser, Project, ProjectImage],
+    synchronize: process.env.TYPEORM_SYNCHRONIZE !== 'false',
+    ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  });
+  await database.initialize();
 
+  const emailAddress = email.toLowerCase().trim();
+  const users = database.getRepository(AdminUser);
+  const user = await users.findOneBy({ email: emailAddress });
   const passwordHash = await bcrypt.hash(password, 10);
-  await UserModel.findOneAndUpdate(
-    { email: email.toLowerCase().trim() },
-    { email: email.toLowerCase().trim(), passwordHash },
-    { upsert: true, new: true }
-  );
+  await users.save(users.create({ ...user, email: emailAddress, passwordHash }));
 
   console.log(`Compte admin prêt : ${email}`);
-  await mongoose.disconnect();
+  await database.destroy();
 }
 
 run().catch((error) => {

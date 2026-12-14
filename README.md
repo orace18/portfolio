@@ -1,6 +1,6 @@
 # Portfolio — Orace EDJO
 
-Portfolio professionnel Angular 19 + API NestJS/MongoDB, avec une partie publique
+Portfolio professionnel Angular 19 + API NestJS/PostgreSQL, avec une partie publique
 (vitrine) et une partie admin (`/admin`) protégée par JWT pour gérer les projets sans
 toucher au code.
 
@@ -8,14 +8,13 @@ toucher au code.
 
 - **Frontend** (`/`) : Angular 19 (standalone, signals, `@if`/`@for`), SCSS pur,
   responsive mobile-first.
-- **Backend** (`/backend`) : NestJS + Mongoose (MongoDB), auth JWT, upload d'images vers
-  MongoDB GridFS.
+- **Backend** (`/backend`) : NestJS + PostgreSQL, auth JWT, projets et fichiers image stockés
+  dans la base (`bytea` pour les images).
 
-## 1. Base MongoDB
+## 1. Base PostgreSQL
 
-Vous avez besoin d'un cluster MongoDB (Atlas ou auto-hébergé) et de sa connection string
-(`mongodb+srv://...`). Aucune collection à créer manuellement : le backend les crée à la
-volée.
+Vous avez besoin d'une base PostgreSQL locale ou hébergée. Récupérez son URL de connexion
+(`postgresql://...`). Au démarrage, TypeORM crée les tables nécessaires.
 
 ## 2. Configurer et lancer le backend
 
@@ -26,7 +25,9 @@ cp .env.example .env
 
 Renseignez dans `.env` :
 
-- `MONGODB_URI` — votre connection string MongoDB.
+- `DATABASE_URL` — l'URL PostgreSQL.
+- `DATABASE_SSL` — `true` si votre hébergeur exige TLS, sinon `false` en local.
+- `TYPEORM_SYNCHRONIZE` — `true` pour créer/mettre à jour automatiquement les tables.
 - `JWT_SECRET` — une longue chaîne aléatoire (sert à signer les sessions admin).
 - `ADMIN_EMAIL` / `ADMIN_PASSWORD` — les identifiants de connexion à `/admin` (utilisés
   une seule fois par le script de seed ci-dessous, pas stockés en clair en base).
@@ -36,7 +37,7 @@ Installez, créez le compte admin, puis lancez l'API :
 
 ```bash
 npm install
-npm run seed:admin   # crée/actualise le compte admin dans MongoDB à partir du .env
+npm run seed:admin   # crée/actualise le compte admin dans PostgreSQL à partir du .env
 npm run start:dev    # API sur http://localhost:3000
 ```
 
@@ -66,10 +67,24 @@ si la liste de projets est vide : cela insère les 10 projets de démarrage en b
 (GazFacile, BeChat, oTrip, Kalltake, TonDi, Kimo, Vote Event, Espace Show+, Eranou,
 Traffic IA). Les champs Play Store et GitHub sont volontairement vides ; complétez-les
 ensuite via le formulaire d'édition de chaque projet. Ajoutez également une image de
-couverture pour chaque projet depuis le formulaire (upload vers MongoDB GridFS, 2 Mo max,
+couverture pour chaque projet depuis le formulaire (upload stocké dans PostgreSQL, 2 Mo max,
 JPEG/PNG/WebP).
 
-## 5. Build de production
+## 5. Reprendre les données de l'ancien MongoDB
+
+Pour copier les projets, les comptes admin et les images GridFS existants, renseignez
+`MONGODB_MIGRATION_URI` (source MongoDB) et `DATABASE_URL` (base PostgreSQL cible) dans
+`backend/.env`, puis lancez depuis `backend/` :
+
+```bash
+npm run migrate:mongodb
+```
+
+La migration copie les identifiants et les hashes de mots de passe. Elle ne supprime pas
+les données MongoDB. Lancez-la avant le seed admin et avant de diriger l'API de production
+vers PostgreSQL.
+
+## 6. Build de production
 
 **Frontend** :
 
@@ -87,7 +102,7 @@ npm run build
 npm start   # sert dist/main.js
 ```
 
-## 6. Déploiement
+## 7. Déploiement
 
 Le frontend (statique) et le backend (serveur Node persistant) se déploient
 séparément :
@@ -102,9 +117,10 @@ séparément :
 
 - **Backend sur un hébergeur Node** (Render, Railway, Fly.io, VM Oracle Cloud...) :
   Netlify ne sert que du statique, il faut héberger `backend/` ailleurs. Renseignez les
-  mêmes variables que `.env` (`MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`,
-  `ADMIN_PASSWORD`, `CORS_ORIGIN` avec l'URL Netlify du frontend) dans les variables
-  d'environnement de l'hébergeur, buildez avec `npm run build`, lancez avec `npm start`.
+  mêmes variables que `.env` (`DATABASE_URL`, `DATABASE_SSL`, `TYPEORM_SYNCHRONIZE`,
+  `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CORS_ORIGIN` avec l'URL Netlify du
+  frontend) dans les variables d'environnement de l'hébergeur, buildez avec
+  `npm run build`, lancez avec `npm start`.
 
 ## Notes
 
