@@ -54,11 +54,21 @@ export class ProjectsComponent implements OnInit {
   readonly language = inject(LanguageService);
 
   readonly selectedProject = signal<Project | null>(null);
+  readonly flippedProjectIds = signal<ReadonlySet<string>>(new Set());
   readonly extraProjects = signal<Project[] | null>(null);
   readonly extraProjectsLoading = signal(false);
   readonly extraProjectsFailed = signal(false);
 
   readonly coverImageUrl = coverImageUrl;
+
+  toggleProjectFace(projectId: string): void {
+    this.flippedProjectIds.update((current) => {
+      const next = new Set(current);
+      if (next.has(projectId)) next.delete(projectId);
+      else next.add(projectId);
+      return next;
+    });
+  }
 
   readonly featuredProjects: FeaturedProject[] = [
     { name: 'KallTake', company: 'WonderTeck', category: 'projects.kalltake.category', description: 'projects.kalltake.description', href: 'https://play.google.com/store/apps/details?id=com.wonderteck.zpickup', hrefLabel: 'projects.googlePlay', icon: 'motorcycle' },
