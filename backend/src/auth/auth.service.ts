@@ -1,19 +1,19 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
+import { InjectRepository } from '@nestjs/typeorm';
 import { JwtService } from '@nestjs/jwt';
-import { Model } from 'mongoose';
+import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
-import { User, UserDocument } from './schemas/user.schema';
+import { AdminUser } from '../database/entities/admin-user.entity';
 
 @Injectable()
 export class AuthService {
   constructor(
-    @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
+    @InjectRepository(AdminUser) private readonly userRepository: Repository<AdminUser>,
     private readonly jwtService: JwtService
   ) {}
 
   async login(email: string, password: string): Promise<{ accessToken: string; email: string }> {
-    const user = await this.userModel.findOne({ email: email.toLowerCase().trim() });
+    const user = await this.userRepository.findOneBy({ email: email.toLowerCase().trim() });
     if (!user) {
       throw new UnauthorizedException('Email ou mot de passe incorrect.');
     }

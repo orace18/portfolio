@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
-import { Project, ProjectDocument } from './schemas/project.schema';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Project } from '../database/entities/project.entity';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 import { SEED_PROJECTS } from './seed-projects.data';
@@ -12,18 +12,18 @@ const REFRESHED_MARKER = 'Contexte :';
 
 @Injectable()
 export class ProjectsService {
-  constructor(@InjectModel(Project.name) private readonly projectModel: Model<ProjectDocument>) {}
+  constructor(@InjectRepository(Project) private readonly projectRepository: Repository<Project>) {}
 
   findVisible(): Promise<Project[]> {
-    return this.projectModel.find({ visible: true }).sort({ order: 1 }).exec();
+    return this.projectRepository.find({ where: { visible: true }, order: { order: 'ASC' } });
   }
 
   findAll(): Promise<Project[]> {
-    return this.projectModel.find().sort({ order: 1 }).exec();
+    return this.projectRepository.find({ order: { order: 'ASC' } });
   }
 
   async findOne(id: string): Promise<Project> {
-    const project = await this.projectModel.findById(id).exec();
+    const project = await this.projectRepository.findOneBy({ id });
     if (!project) {
       throw new NotFoundException('Projet introuvable.');
     }
@@ -31,32 +31,32 @@ export class ProjectsService {
   }
 
   create(dto: CreateProjectDto): Promise<Project> {
-    return this.projectModel.create(dto);
+    return this.projectRepository.save(this.projectRepository.create(dto));
   }
 
   async update(id: string, dto: UpdateProjectDto): Promise<Project> {
-    const project = await this.projectModel.findByIdAndUpdate(id, dto, { new: true }).exec();
+    const project = await this.projectRepository.findOneBy({ id });
     if (!project) {
       throw new NotFoundException('Projet introuvable.');
     }
-    return project;
+    return this.projectRepository.save(Object.assign(project, dto));
   }
 
   async remove(id: string): Promise<void> {
-    const result = await this.projectModel.findByIdAndDelete(id).exec();
-    if (!result) {
+    const result = await this.projectRepository.delete({ id });
+    if (!result.affected) {
       throw new NotFoundException('Projet introuvable.');
     }
   }
 
   /** Ajoute les projets de départ absents (par slug), complète les liens GitHub manquants et met à jour les fiches détaillées. */
   async seedIfEmpty(): Promise<number> {
-    const existing = await this.projectModel.find().exec();
+    const existing = await this.projectRepository.find();
     const bySlug = new Map(existing.map((project) => [project.slug, project]));
 
     const missing = SEED_PROJECTS.filter((seed) => !bySlug.has(seed.slug));
     if (missing.length > 0) {
-      await this.projectModel.insertMany(missing);
+      await this.projectRepository.save(missing.map((project) => this.projectRepository.create(project)));
     }
 
     let refreshed = 0;
@@ -79,7 +79,7 @@ export class ProjectsService {
         refreshed++;
       }
       if (changed) {
-        await current.save();
+        await this.projectRepository.save(current);
       }
     }
     return missing.length + refreshed;

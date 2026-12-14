@@ -35,8 +35,8 @@ export class FilesController {
 
   @Get(':id')
   async download(@Param('id') id: string, @Res() res: Response) {
-    const stream = this.filesService.openDownloadStream(id);
-    stream.on('error', () => res.status(404).end());
-    stream.pipe(res);
+    const image = await this.filesService.findImage(id);
+    res.type(image.contentType).setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(image.data);
   }
 }

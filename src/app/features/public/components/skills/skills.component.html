@@ -1,20 +1,20 @@
 <section id="competences" class="skills section">
   <div class="container">
-    <h2 class="section-title" appScrollReveal>Compétences</h2>
-    <p class="section-subtitle" appScrollReveal>
-      Un socle technique complet, du mobile au backend, pensé pour le marché ouest-africain.
-    </p>
-
+    <ds-section-title
+      number="03"
+      eyebrow="{{ language.t('skills.eyebrow') }}"
+      title="{{ language.t('skills.title') }}"
+      description="{{ language.t('skills.description') }}"
+      icon="code"
+    />
     <div class="skills__grid">
       @for (group of skillGroups; track group.category; let i = $index) {
-        <div class="skills__card" appScrollReveal [revealDelay]="i * 80">
-          <h3 class="skills__category">{{ group.category }}</h3>
+        <ds-card class="skills__card" appGsapReveal>
+          <div class="skills__heading"><span class="skills__icon"><app-ui-icon [name]="group.icon" [size]="20" /></span><div><span class="skills__index">0{{ i + 1 }}</span><h3>{{ language.t('skills.' + group.category) }}</h3></div></div>
           <div class="skills__tags">
-            @for (skill of group.skills; track skill) {
-              <app-tech-badge [name]="skill" />
-            }
+            @for (skill of group.skills; track skill) { <app-tech-badge [name]="skill" /> }
           </div>
-        </div>
+        </ds-card>
       }
     </div>
   </div>
