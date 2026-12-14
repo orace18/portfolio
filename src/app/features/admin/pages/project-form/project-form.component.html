@@ -84,7 +84,7 @@
       <div class="field">
         <span class="field__label">Image de couverture</span>
         <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onFileSelected($event)" />
-        <span class="field__hint">JPEG, PNG ou WebP — 2 Mo maximum.</span>
+        <span class="field__hint">JPEG, PNG ou WebP — 10 Mo maximum.</span>
         @if (fileError()) {
           <span class="field__error">{{ fileError() }}</span>
         }

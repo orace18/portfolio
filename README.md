@@ -76,7 +76,7 @@ si la liste de projets est vide : cela insère les 10 projets de démarrage en b
 (GazFacile, BeChat, oTrip, Kalltake, TonDi, Kimo, Vote Event, Espace Show+, Eranou,
 Traffic IA). Les champs Play Store et GitHub sont volontairement vides ; complétez-les
 ensuite via le formulaire d'édition de chaque projet. Ajoutez également une image de
-couverture pour chaque projet depuis le formulaire (upload stocké dans PostgreSQL, 2 Mo max,
+couverture pour chaque projet depuis le formulaire (upload stocké dans PostgreSQL, 10 Mo max,
 JPEG/PNG/WebP).
 
 ## 5. Reprendre les données de l'ancien MongoDB
