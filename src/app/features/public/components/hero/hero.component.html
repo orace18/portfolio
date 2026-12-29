@@ -1,0 +1,28 @@
+<section id="accueil" class="hero" aria-labelledby="hero-title">
+  <div class="hero__card">
+    <div class="hero__copy">
+      <span class="hero__section-number">01</span>
+      <p class="hero__eyebrow">{{ language.t('hero.eyebrow') }}</p>
+      <h1 id="hero-title" class="hero__title">Orace <span>EDJO</span></h1>
+      <p class="hero__role">{{ language.t('hero.role') }}</p>
+      <p class="hero__intro">{{ language.t('hero.intro') }}</p>
+      <div class="hero__actions">
+        <a href="#contact" class="ds-button ds-button--yellow">{{ language.t('hero.contact') }}</a>
+        <a href="#projets" class="ds-button ds-button--cyan">{{ language.t('hero.projects') }}</a>
+      </div>
+      <div class="hero__meta"><span>{{ language.t('hero.backend') }}</span><span>{{ language.t('hero.mobile') }}</span><span>{{ language.t('hero.fintech') }}</span></div>
+    </div>
+
+    <div class="hero__portrait">
+      <div class="hero__portrait-ring" aria-hidden="true"></div>
+      <picture>
+        <source type="image/webp" srcset="photos/hero-480.webp 480w, photos/hero-800.webp 800w" sizes="(max-width: 600px) 55vw, (max-width: 780px) 35vw, 40vw" />
+        <img src="photos/hero-800.webp" alt="Portrait d’Orace EDJO, développeur Full Stack" width="800" height="800" fetchpriority="high" />
+      </picture>
+      <span class="hero__portrait-note"><b>OE</b><span>BUILDING<br>FOR AFRICA</span></span>
+      <span class="hero__portrait-index" aria-hidden="true">01 / 07</span>
+    </div>
+    <span class="hero__orb hero__orb--one" aria-hidden="true"></span>
+    <span class="hero__orb hero__orb--two" aria-hidden="true"></span>
+  </div>
+</section>

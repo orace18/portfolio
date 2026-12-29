@@ -1,0 +1,33 @@
+<section id="specialites" class="specialties section">
+  <div class="container">
+    <ds-section-title
+      number="02"
+      eyebrow="{{ language.t('specialties.eyebrow') }}"
+      title="{{ language.t('specialties.title') }}"
+      description="{{ language.t('specialties.description') }}"
+      icon="server"
+    />
+
+    <div class="specialties__grid">
+      @for (item of specialties; track item.number) {
+        <ds-card [variant]="item.featured ? 'blue' : 'default'" class="specialty-card" appGsapReveal>
+          <div class="specialty-card__top"><span>{{ item.number }} / {{ language.t(item.kicker) }}</span><span class="specialty-card__icon"><app-ui-icon [name]="item.icon" [size]="21" /></span></div>
+          <h3>{{ language.t(item.title) }}</h3>
+          <p>{{ language.t(item.body) }}</p>
+        </ds-card>
+      }
+    </div>
+
+    <div class="specialties__about">
+      <img src="photos/about-work-112.webp" srcset="photos/about-work-112.webp 112w, photos/about-work-224.webp 224w" sizes="(max-width: 480px) 72px, 88px" alt="Orace EDJO au travail" width="112" height="112" loading="lazy" />
+      <div>
+        <span class="specialties__eyebrow">{{ language.t('specialties.aboutLabel') }}</span>
+        <p>{{ language.t('specialties.about') }}</p>
+        <p class="specialties__detail">{{ language.t('specialties.aboutMore') }}</p>
+        <div class="specialties__facts">
+          @for (fact of facts; track fact) { <ds-pill>{{ language.t(fact) }}</ds-pill> }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

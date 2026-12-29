@@ -1,0 +1,105 @@
+<section id="projets" class="projects section">
+  <div class="container">
+    <ds-section-title
+      number="04"
+      eyebrow="{{ language.t('projects.eyebrow') }}"
+      title="{{ language.t('projects.title') }}"
+      description="{{ language.t('projects.description') }}"
+      icon="smartphone"
+    />
+
+    <div class="projects__grid">
+      @for (project of featuredProjects; track project.name; let i = $index) {
+        <ds-card class="project-card" appGsapReveal>
+          <div class="project-card__top"><span class="project-card__icon"><app-ui-icon [name]="project.icon" [size]="23" /></span><span class="project-card__category">{{ language.t(project.category) }}</span></div>
+          <h3>{{ project.name }}</h3>
+          <p class="project-card__company">{{ project.company }}</p>
+          <p class="project-card__description">{{ language.t(project.description) }}</p>
+          <a class="project-card__link" [href]="project.href" target="_blank" rel="noopener noreferrer">{{ language.t(project.hrefLabel) }} <app-ui-icon name="arrow-up-right" [size]="15" /></a>
+        </ds-card>
+      }
+    </div>
+
+      <details class="projects__more" open (toggle)="onOtherProjectsToggle($event)">
+        <summary>{{ language.t('projects.more') }}</summary>
+        @if (extraProjectsLoading()) { <p class="projects__state">{{ language.t('projects.loading') }}</p> }
+        @if (extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.failed') }}</p> }
+        @if (extraProjects() && otherProjects().length === 0 && !extraProjectsFailed()) { <p class="projects__state">{{ language.t('projects.empty') }}</p> }
+        @if (otherProjects().length) {
+          <div class="projects__lanyard-viewport">
+            <div class="projects__lanyard" role="list" [attr.aria-label]="language.t('projects.databaseList')">
+              <span class="projects__rope" aria-hidden="true"></span>
+              @for (project of otherProjects(); track project.id; let i = $index) {
+                <div class="project-lanyard" role="listitem">
+                  <svg class="project-lanyard__cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 7 C50 11 50 16 50 20" /></svg>
+                  <span class="project-lanyard__clip" aria-hidden="true"></span>
+                  <ds-card
+                    class="project-card project-card--other"
+                    [class.project-card--flipped]="flippedProjectIds().has(project.id)"
+                    role="group"
+                    tabindex="0"
+                    [attr.aria-label]="language.t('projects.badgeInteraction') + ': ' + project.title"
+                    (pointerdown)="startBadgeDrag($event)"
+                    (pointermove)="moveBadgeDrag($event)"
+                    (pointerup)="releaseBadgeDrag($event)"
+                    (pointercancel)="releaseBadgeDrag($event)"
+                    (lostpointercapture)="releaseBadgeDrag($event)"
+                    (click)="swingBadge($event)"
+                    (keydown)="onBadgeKeydown($event)"
+                    appGsapReveal
+                  >
+                    <div class="project-card__flip" [class.project-card__flip--turned]="flippedProjectIds().has(project.id)">
+                      <div class="project-card__flip-inner">
+                        <div class="project-card__face project-card__face--front" [attr.aria-hidden]="flippedProjectIds().has(project.id)" [attr.inert]="flippedProjectIds().has(project.id) ? '' : null">
+                          <div class="project-card__badge-top">
+                            <span>{{ language.t('projects.projectBadge') }}</span>
+                            <span class="project-card__badge-index">{{ i + 1 }}</span>
+                          </div>
+                          @if (project.coverImage) {
+                            <img class="project-card__image" [src]="coverImageUrl(project.coverImage)" [alt]="project.title" loading="lazy" />
+                          } @else {
+                            <div class="project-card__placeholder" aria-hidden="true">{{ project.title.slice(0, 2) }}</div>
+                          }
+                          <h3>{{ project.title }}</h3>
+                          <p class="project-card__description">{{ project.shortDescription }}</p>
+                          @if (project.stack.length) {
+                            <div class="project-card__badges" aria-label="Technologies du projet">
+                              @for (tech of project.stack.slice(0, 4); track tech) { <app-tech-badge [name]="tech" /> }
+                              @if (project.stack.length > 4) { <span class="project-card__badge-more">+{{ project.stack.length - 4 }}</span> }
+                            </div>
+                          }
+                          <button class="project-card__details" type="button" [attr.aria-pressed]="flippedProjectIds().has(project.id)" (click)="toggleProjectFace(project.id)">{{ language.t('projects.flipToBack') }}</button>
+                        </div>
+                        <div class="project-card__face project-card__face--back" [attr.aria-hidden]="!flippedProjectIds().has(project.id)" [attr.inert]="!flippedProjectIds().has(project.id) ? '' : null">
+                          <div class="project-card__badge-top">
+                            <span>{{ project.title }}</span>
+                            <span class="project-card__badge-index">{{ i + 1 }}</span>
+                          </div>
+                          <p class="project-card__back-description">{{ project.longDescription || project.shortDescription }}</p>
+                          @if (project.stack.length) {
+                            <div class="project-card__badges" aria-label="Technologies du projet">
+                              @for (tech of project.stack; track tech) { <app-tech-badge [name]="tech" /> }
+                            </div>
+                          }
+                          <div class="project-card__back-links">
+                            @if (project.links.live) { <a [href]="project.links.live" target="_blank" rel="noopener noreferrer">{{ language.t('projects.product') }}</a> }
+                            @if (project.links.playStore) { <a [href]="project.links.playStore" target="_blank" rel="noopener noreferrer">{{ language.t('projects.googlePlay') }}</a> }
+                            @if (project.links.github) { <a [href]="project.links.github" target="_blank" rel="noopener noreferrer">GitHub</a> }
+                          </div>
+                          <button class="project-card__details" type="button" [attr.aria-pressed]="flippedProjectIds().has(project.id)" (click)="toggleProjectFace(project.id)">{{ language.t('projects.flipToFront') }}</button>
+                        </div>
+                      </div>
+                    </div>
+                  </ds-card>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </details>
+  </div>
+</section>
+
+@if (selectedProject(); as project) {
+  <app-project-detail [project]="project" (closed)="closeProject()" />
+}

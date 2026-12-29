@@ -1,0 +1,32 @@
+<section id="parcours" class="timeline-section section">
+  <div class="container">
+    <ds-section-title
+      number="05"
+      eyebrow="{{ language.t('experience.eyebrow') }}"
+      title="{{ language.t('experience.title') }}"
+      description="{{ language.t('experience.description') }}"
+      icon="briefcase"
+    />
+
+    <ol class="timeline">
+      @for (item of items; track item.period; let i = $index) {
+        <li
+          class="timeline__item"
+          [class.timeline__item--formation]="item.type === 'formation'"
+          appGsapReveal
+        >
+          <div class="timeline__marker" aria-hidden="true"><app-ui-icon [name]="item.type === 'formation' ? 'graduation-cap' : 'briefcase'" [size]="12" /></div>
+          <div class="timeline__content">
+            @if (item.type === 'formation') {
+              <span class="timeline__badge">{{ language.t('experience.education') }}</span>
+            }
+            <span class="timeline__period">{{ language.language() === 'en' ? item.periodEn : item.period }}</span>
+            <h3 class="timeline__title">{{ language.language() === 'en' ? item.titleEn : item.title }}</h3>
+            <p class="timeline__place">{{ language.language() === 'en' ? item.placeEn : item.place }}</p>
+            <p class="timeline__description">{{ language.language() === 'en' ? item.descriptionEn : item.description }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

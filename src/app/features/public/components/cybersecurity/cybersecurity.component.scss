@@ -1,0 +1,6 @@
+:host { display: block; }
+.cybersecurity { padding: 84px 0; background: var(--mint); }
+.cybersecurity__card { display: flex; align-items: center; gap: 22px; max-width: 780px; margin: 0 auto; }
+.cybersecurity__icon { display: grid; width: 58px; height: 58px; flex: 0 0 58px; place-items: center; border-radius: 18px; background: var(--blue); color: var(--white); }
+.cybersecurity__card p { margin: 14px 0 0; color: var(--text); font-size: .88rem; line-height: 1.7; }
+@media (max-width: 520px) { .cybersecurity { padding: 64px 0; }.cybersecurity__card { align-items: flex-start; gap: 14px; }.cybersecurity__icon { width: 46px; height: 46px; flex-basis: 46px; border-radius: 14px; } }
