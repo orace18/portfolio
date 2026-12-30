@@ -28,10 +28,13 @@
         @if (otherProjects().length) {
           <div class="projects__lanyard-viewport">
             <div class="projects__lanyard" role="list" [attr.aria-label]="language.t('projects.databaseList')">
-              <span class="projects__rope" aria-hidden="true"></span>
               @for (project of otherProjects(); track project.id; let i = $index) {
-                <div class="project-lanyard" role="listitem">
-                  <svg class="project-lanyard__cord" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 7 C50 11 50 16 50 20" /></svg>
+                <div class="project-lanyard" [class.project-lanyard--flipped]="flippedProjectIds().has(project.id)" role="listitem">
+                  <svg class="project-lanyard__strap" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="project-lanyard__strap-ribbon project-lanyard__strap-ribbon--straight" d="M46 0 H54 V80 H46 Z" />
+                    <path class="project-lanyard__strap-ribbon project-lanyard__strap-ribbon--twisted" d="M46 0 H54 C54 16 54 22 52 29 L48 38 C46 43 46 46 48 51 L52 60 C54 66 54 72 54 80 H46 C46 71 46 66 48 59 L52 50 C54 46 54 43 52 39 L48 29 C46 23 46 16 46 0 Z" />
+                    <path class="project-lanyard__strap-fold" d="M46 15 C46 30 49 37 52 43 C54 50 54 58 51 68" />
+                  </svg>
                   <span class="project-lanyard__clip" aria-hidden="true"></span>
                   <ds-card
                     class="project-card project-card--other"

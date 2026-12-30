@@ -285,27 +285,38 @@ export class ProjectsComponent implements OnInit {
 
   private renderBadgePose(wrapper: HTMLElement, state: BadgeMotion): void {
     const card = wrapper.querySelector('.project-card--other') as HTMLElement | null;
-    const cord = wrapper.querySelector('.project-lanyard__cord path') as SVGPathElement | null;
+    const strap = wrapper.querySelector('.project-lanyard__strap') as SVGSVGElement | null;
+    const straightRibbon = wrapper.querySelector('.project-lanyard__strap-ribbon--straight') as SVGPathElement | null;
+    const twistedRibbon = wrapper.querySelector('.project-lanyard__strap-ribbon--twisted') as SVGPathElement | null;
+    const strapFold = wrapper.querySelector('.project-lanyard__strap-fold') as SVGPathElement | null;
     const clip = wrapper.querySelector('.project-lanyard__clip') as HTMLElement | null;
-    if (!card || !cord || !clip) return;
+    if (!card || !strap || !straightRibbon || !twistedRibbon || !strapFold || !clip) return;
 
     card.style.setProperty('--badge-x', `${state.x}px`);
     card.style.setProperty('--badge-y', `${state.y}px`);
     card.style.setProperty('--badge-rotate-x', `${state.rotationX}deg`);
     card.style.setProperty('--badge-rotate-y', `${state.rotationY}deg`);
     card.style.setProperty('--badge-rotate-z', `${state.rotationZ}deg`);
+    strap.style.setProperty('--badge-rotate-y', `${state.rotationY}deg`);
+    strap.style.setProperty('--badge-rotate-z', `${state.rotationZ * 0.22}deg`);
     clip.style.setProperty('--badge-x', `${state.x}px`);
     clip.style.setProperty('--badge-y', `${state.y}px`);
     clip.style.setProperty('--badge-rotate-z', `${state.rotationZ}deg`);
+    clip.style.setProperty('--badge-rotate-y', `${state.rotationY}deg`);
 
-    const startX = 50;
-    const startY = 7;
-    const endX = startX + (state.x / Math.max(1, wrapper.clientWidth)) * 100;
-    const endY = ((51 + state.y) / 260) * 100;
-    const deltaX = endX - startX;
-    const deltaY = endY - startY;
-    const sag = Math.min(1.8, Math.abs(deltaX) * 0.035);
-    cord.setAttribute('d', `M ${startX} ${startY} C ${startX + deltaX * 0.25} ${startY + deltaY * 0.3 + sag}, ${startX + deltaX * 0.72} ${startY + deltaY * 0.78 + sag}, ${endX} ${endY}`);
+    const endX = 50 + (state.x / Math.max(1, wrapper.clientWidth)) * 100;
+    const endY = ((card.offsetTop + state.y) / Math.max(1, strap.clientHeight)) * 100;
+    const deltaX = endX - 50;
+    const endLeft = endX - 4;
+    const endRight = endX + 4;
+    const straightPath = `M 46 0 C ${46 + deltaX * 0.22} ${endY * 0.3}, ${endLeft - deltaX * 0.22} ${endY * 0.72}, ${endLeft} ${endY} L ${endRight} ${endY} C ${endRight - deltaX * 0.22} ${endY * 0.72}, ${54 + deltaX * 0.22} ${endY * 0.3}, 54 0 Z`;
+    const middleY = endY * 0.52;
+    const pinch = 1.4;
+    const twistedPath = `M 46 0 C ${46 + deltaX * 0.18} ${middleY * 0.55}, ${endLeft} ${middleY * 0.82}, ${endX - pinch} ${middleY} C ${endX + pinch} ${middleY + 1}, ${endRight} ${middleY + endY * 0.14}, ${endRight} ${endY} L ${endLeft} ${endY} C ${endLeft} ${middleY + endY * 0.14}, ${endX - pinch} ${middleY + 1}, ${endX + pinch} ${middleY} C ${endLeft} ${middleY * 0.82}, ${54 + deltaX * 0.18} ${middleY * 0.55}, 54 0 Z`;
+    const foldPath = `M 46 0 C ${46 + deltaX * 0.18} ${middleY * 0.55}, ${endLeft} ${middleY * 0.82}, ${endX - pinch} ${middleY} C ${endX + pinch} ${middleY + 1}, ${endRight} ${middleY + endY * 0.14}, ${endRight} ${endY}`;
+    straightRibbon.setAttribute('d', straightPath);
+    twistedRibbon.setAttribute('d', twistedPath);
+    strapFold.setAttribute('d', foldPath);
   }
 
   private clamp(value: number, min: number, max: number): number {
